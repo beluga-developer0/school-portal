@@ -1,0 +1,7 @@
+{
+  "productName": "Школа Онлайн",
+  "version": "0.1.0",
+  "identifier": "com.shkola.online",
+  "build": { "frontendDist": "../dist" },
+  "app": { "security": { "csp": null } }
+}
