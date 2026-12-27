@@ -8,11 +8,11 @@ use tao::{
 use wry::WebViewBuilder;
 
 fn main() -> wry::Result<()> {
-    let url = "https://github.io";
+    let url = "https://loving-tennis-486jw.ship.place/";
 
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
-        .with_title("Моё приложение")
+        .with_title("Loving Tennis") // Можете поменять на любое название
         .with_inner_size(tao::dpi::LogicalSize::new(1024.0, 768.0))
         .build(&event_loop)
         .unwrap();
