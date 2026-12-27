@@ -1,14 +1,34 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use tao::{event::{Event, WindowEvent}, event_loop::{ControlFlow, EventLoop}, window::WindowBuilder};
+#![windows_subsystem = "windows"]
+
+use tao::{
+    event::{Event, WindowEvent},
+    event_loop::{ControlFlow, EventLoop},
+    window::WindowBuilder,
+};
 use wry::WebViewBuilder;
-fn main() {
-    let url = "https://puddle-street-iozv0.ship.place/";
+
+fn main() -> wry::Result<()> {
+    let url = "https://github.io";
+
     let event_loop = EventLoop::new();
-    let window = WindowBuilder::new().with_title("Школа Онлайн").build(&event_loop).expect("window");
-    let webview = WebViewBuilder::new().with_url(url).build(&window).expect("webview");
+    let window = WindowBuilder::new()
+        .with_title("Моё приложение")
+        .with_inner_size(tao::dpi::LogicalSize::new(1024.0, 768.0))
+        .build(&event_loop)
+        .unwrap();
+
+    let _webview = WebViewBuilder::new()
+        .with_url(url)
+        .build(&window)?;
+
     event_loop.run(move |event, _, control_flow| {
-        let _keep_alive = &webview;
         *control_flow = ControlFlow::Wait;
-        if let Event::WindowEvent { event: WindowEvent::CloseRequested, .. } = event { *control_flow = ControlFlow::Exit; }
+        if let Event::WindowEvent {
+            event: WindowEvent::CloseRequested,
+            ..
+        } = event
+        {
+            *control_flow = ControlFlow::Exit;
+        }
     });
 }
