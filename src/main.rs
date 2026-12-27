@@ -3,7 +3,7 @@ use tao::{event::{Event, WindowEvent}, event_loop::{ControlFlow, EventLoop}, win
 use wry::WebViewBuilder;
 
 fn main() {
-    let url = option_env!("SCHOOL_URL").unwrap_or("https://example.com");
+   let url = "https://amazing-crafter-z1zt7.ship.place/";
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title("Школа Онлайн")
