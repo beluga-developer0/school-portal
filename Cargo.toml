@@ -1,9 +1,9 @@
 [package]
-name = "amazing_crafter"
+name = "my-rust-server"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-tao = "0.30"
 wry = "0.5"
+winit = "0.24"
 open = "5"
