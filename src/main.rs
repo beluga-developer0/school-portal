@@ -70,7 +70,6 @@ mod win_gui {
     static mut CURRENT_USER: Option<User> = None;
     static mut DATA_LOG: String = String::new();
 
-    // Элементы экрана входа / регистрации
     static mut AUTH_CONTROLS: Vec<*mut c_void> = Vec::new();
     static mut AUTH_TITLE: *mut c_void = null_mut();
     static mut IN_NAME: *mut c_void = null_mut();
@@ -79,7 +78,6 @@ mod win_gui {
     static mut IN_PASS: *mut c_void = null_mut();
     static mut BTN_AUTH: *mut c_void = null_mut();
 
-    // Элементы основного кабинета
     static mut MAIN_CONTROLS: Vec<*mut c_void> = Vec::new();
     static mut LBL_USER_INFO: *mut c_void = null_mut();
     static mut IN_FIELD1: *mut c_void = null_mut();
@@ -151,12 +149,8 @@ mod win_gui {
             let auth_vis = if is_logged_in { 0 } else { 5 };
             let main_vis = if is_logged_in { 5 } else { 0 };
 
-            for &c in &AUTH_CONTROLS {
-                ShowWindow(c, auth_vis);
-            }
-            for &c in &MAIN_CONTROLS {
-                ShowWindow(c, main_vis);
-            }
+            for &c in &AUTH_CONTROLS { ShowWindow(c, auth_vis); }
+            for &c in &MAIN_CONTROLS { ShowWindow(c, main_vis); }
 
             if !is_logged_in {
                 if USERS.is_empty() {
@@ -183,7 +177,6 @@ mod win_gui {
                 let id = wparam & 0xFFFF;
                 unsafe {
                     match id {
-                        // Кнопка входа или создания первого админа
                         100 => {
                             let login = get_text(IN_LOGIN).trim().to_string();
                             let pass = get_text(IN_PASS).trim().to_string();
@@ -210,7 +203,6 @@ mod win_gui {
                                 alert(hwnd, "Ошибка входа", "Неверный логин или пароль!");
                             }
                         }
-                        // Кнопка "Поставить оценку"
                         201 => {
                             let f1 = get_text(IN_FIELD1).trim().to_string();
                             let f2 = get_text(IN_FIELD2).trim().to_string();
@@ -224,7 +216,6 @@ mod win_gui {
                             set_text(IN_FIELD1, "");
                             save_db();
                         }
-                        // Кнопка "Задать ДЗ"
                         202 => {
                             let f1 = get_text(IN_FIELD1).trim().to_string();
                             let f2 = get_text(IN_FIELD2).trim().to_string();
@@ -236,13 +227,12 @@ mod win_gui {
                             DATA_LOG.push_str(&format!("• [ДЗ {}] {} — {}\r\n", f1, f2, f3));
                             set_text(OUTPUT_BOX, &DATA_LOG);
                             set_text(IN_FIELD3, "");
+                            save_db();
+                        }
+                        203 => {
+                            if let Some(ref u) = CURRENT_USER {
+                                if u.role != "Администратор" {
 Используйте код с осторожностью.
-save_db();
-}
-// Кнопка "Добавить пользователя" (только Админ)
-203 => {
-if let Some(ref u) = CURRENT_USER {
-if u.role != "Администратор" {
 alert(hwnd, "Доступ запрещён", "Добавлять пользователей может только Администратор!");
 return 0;
 }
@@ -263,7 +253,6 @@ set_text(IN_FIELD3, "");
 save_db();
 alert(hwnd, "Успешно", "Пользователь добавлен в базу школы!");
 }
-// Кнопка "Выйти"
 204 => {
 CURRENT_USER = None;
 switch_screen(false);
@@ -306,7 +295,6 @@ let hwnd = CreateWindowExW(
 let st = to_wide("STATIC");
 let ed = to_wide("EDIT");
 let bt = to_wide("BUTTON");
-// --- ЭКРАН АВТОРИЗАЦИИ ---
 AUTH_TITLE = CreateWindowExW(0, st.as_ptr(), to_wide("").as_ptr(), 0x50000000, 40, 30, 500, 25, hwnd, null_mut(), h_inst, null_mut());
 LBL_NAME = CreateWindowExW(0, st.as_ptr(), to_wide("ФИО:").as_ptr(), 0x50000000, 40, 75, 100, 22, hwnd, null_mut(), h_inst, null_mut());
 IN_NAME = CreateWindowExW(0x200, ed.as_ptr(), to_wide("").as_ptr(), 0x50800000, 150, 72, 300, 25, hwnd, null_mut(), h_inst, null_mut());
@@ -316,7 +304,6 @@ let l_pas = CreateWindowExW(0, st.as_ptr(), to_wide("Пароль:").as_ptr(), 0
 IN_PASS = CreateWindowExW(0x200, ed.as_ptr(), to_wide("").as_ptr(), 0x50800020, 150, 152, 300, 25, hwnd, null_mut(), h_inst, null_mut());
 BTN_AUTH = CreateWindowExW(0, bt.as_ptr(), to_wide("Войти").as_ptr(), 0x50000000, 150, 195, 300, 32, hwnd, 100 as *mut c_void, h_inst, null_mut());
 AUTH_CONTROLS.extend([AUTH_TITLE, LBL_NAME, IN_NAME, l_log, IN_LOGIN, l_pas, IN_PASS, BTN_AUTH]);
-// --- ЭКРАН ЛИЧНОГО КАБИНЕТА ---
 LBL_USER_INFO = CreateWindowExW(0, st.as_ptr(), to_wide("").as_ptr(), 0x50000000, 20, 15, 440, 24, hwnd, null_mut(), h_inst, null_mut());
 let btn_out = CreateWindowExW(0, bt.as_ptr(), to_wide("Выйти").as_ptr(), 0x50000000, 480, 12, 100, 26, hwnd, 204 as *mut c_void, h_inst, null_mut());
 let l1 = CreateWindowExW(0, st.as_ptr(), to_wide("Поле 1 (Ученик / Класс / ФИО):").as_ptr(), 0x50000000, 20, 52, 230, 20, hwnd, null_mut(), h_inst, null_mut());
@@ -352,20 +339,9 @@ println!("Код готов для сборки в .exe на GitHub Actions!");
 }
 }
 
-### 2. Файл для автосборки `.github/workflows/build.yml`
-Если ещё не создали этот файл в репозитории, добавьте его с таким содержимым:
+4. **Обязательно нажмите зеленую кнопку `Commit changes...`** в правом верхнем углу (и подтвердите во всплывающем окне).
+5. Перейдите на вкладку **Actions** -> откройте новый запуск **`Update main.rs`** -> скачайте готовый архив с `.exe` внизу страницы.
 
-```yaml
-name: Build EXE
-on: [push]
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustc -O main.rs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: school-portal
-          path: main.exe
- 
+<FollowUp>
+Напишите, когда нажмете **Commit changes...** в `src/main.rs` — если во вкладке **Actions** снова появится красный крестик, пришлите скриншот раскрытого лога **`Build EXE`**, чтобы я увидел точную строчку ошибки.
+</FollowUp>
