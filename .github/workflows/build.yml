@@ -1,27 +1,20 @@
-name: build-windows-exe
+name: Build Windows EXE
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
-
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo build --release
-      - uses: actions/upload-artifact@v5
+      - name: Build
+        shell: pwsh
+        env:
+          SCHOOL_URL: ${{ vars.SCHOOL_URL }}
+        run: |
+          if (-not $env:SCHOOL_URL) { throw "Set repository variable SCHOOL_URL first" }
+          cargo build --release
+      - uses: actions/upload-artifact@v4
         with:
-          name: shkola-online-exe
-          path: target/release/shkola-online.exe
-      - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: target/release/shkola-online.exe
+          name: school-desktop-windows
+          path: target/release/school-desktop.exe
