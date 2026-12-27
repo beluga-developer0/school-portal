@@ -1,8 +1,13 @@
 [package]
-name = "school-desktop"
+name = "my_app"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-tao = "0.32"
-wry = "0.50"
+tao = "0.30"
+wry = "0.47"
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = true
