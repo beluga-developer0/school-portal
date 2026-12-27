@@ -8,7 +8,7 @@ use tao::{
 use wry::WebViewBuilder;
 
 fn main() -> wry::Result<()> {
-    let url = "https://wooden-larch-nocui.ship.place/";
+    let url = "https://remarkable-pavlova-facd0f.netlify.app/";
 
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
