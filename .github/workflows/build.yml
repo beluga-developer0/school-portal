@@ -1,19 +1,18 @@
 name: Build Windows EXE
+
 on:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+
       - name: Build
-        shell: pwsh
-        env:
-          SCHOOL_URL: ${{ vars.SCHOOL_URL }}
-        run: |
-          if (-not $env:SCHOOL_URL) { throw "Set repository variable SCHOOL_URL first" }
-          cargo build --release
+        run: cargo build --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: school-desktop-windows
