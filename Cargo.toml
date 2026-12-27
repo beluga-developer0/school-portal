@@ -1,9 +1,16 @@
 [package]
-name = "my-rust-server"
-version = "0.1.0"
+name = "shkola-online"
+version = "1.0.0"
 edition = "2021"
+rust-version = "1.92"
 
 [dependencies]
-wry = "0.5"
-winit = "0.24"
-open = "5"
+wry = "0.58"
+tao = "0.38"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
