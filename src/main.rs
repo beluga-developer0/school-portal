@@ -1,8 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+use std::fs;
 use std::io::{Read, Write};
-use std::net::TcpListener;
+use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::Duration;
 
@@ -10,7 +12,7 @@ use tao::dpi::LogicalSize;
 use tao::event::{Event, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoop};
 use tao::window::WindowBuilder;
-use wry::WebViewBuilder;
+use wry::{WebView, WebViewBuilder};
 
 const PORT: u16 = 47821;
 
@@ -262,6 +264,9 @@ tbody tr:hover td { background: rgb(251, 252, 255); }
 ::-webkit-scrollbar-thumb { background: rgb(205, 214, 227); border-radius: 8px; border: 3px solid rgb(255, 255, 255); }
 ::-webkit-scrollbar-thumb:hover { background: rgb(180, 192, 210); }
 
+.sync-badge { position: fixed; left: 16px; bottom: 16px; z-index: 30; font-size: 11px; padding: 6px 10px; border-radius: 8px; background: rgb(233, 247, 239); color: rgb(20, 121, 74); border: 1px solid rgb(199, 235, 214); }
+.sync-badge.off { background: rgb(255, 240, 240); color: rgb(170, 51, 51); border-color: rgb(245, 211, 211); }
+
 @media (max-width: 950px) {
   .layout { grid-template-columns: 1fr; }
   .sidebar { flex-direction: row; overflow: auto; border-right: 0px; border-bottom: 1px solid var(--line); padding: 8px; }
@@ -303,6 +308,7 @@ tbody tr:hover td { background: rgb(251, 252, 255); }
  <div class="layout"><aside class="sidebar" id="sidebar"></aside><main class="main" id="main"></main></div>
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
+<div id="syncBadge" class="sync-badge hidden"></div>
 <script>
 const $=s=>document.querySelector(s), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, fmt=d=>{if(!d)return '';let x=new Date(d+'T12:00:00');return x.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})};
 const roles={student:'Ученик',parent:'Родитель',teacher:'Учитель',head:'Завуч',director:'Директор',admin:'Администратор'};
@@ -316,8 +322,13 @@ const navByRole={
 };
 let db, current=null, page='home', journalClass='all',journalSubject='all',journalPeriod='week';
 const blank=()=>({users:[],classes:[],subjects:[],rooms:[],teacherAssignments:[],grades:[],lessons:[],tasks:[],attendance:[],news:[],years:['2026/2027'],activeYear:'2026/2027'});
-function load(){try{db=JSON.parse(localStorage.getItem('shkola_online_v3'))||blank()}catch(e){db=blank()}if(!db.users)db=blank();if(!Array.isArray(db.teacherAssignments))db.teacherAssignments=[];$('#firstAdmin').classList.toggle('hidden',db.users.length>0)}
-function save(){localStorage.setItem('shkola_online_v3',JSON.stringify(db))}
+let API_BASE=null, online=false, rev=0, pushTimer=null;
+async function apiBase(){if(API_BASE!==null)return API_BASE;if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){API_BASE='';return ''}for(let p=47821;p<47833;p++){try{const r=await fetch('http://127.0.0.1:'+p+'/api/rev',{cache:'no-store'});if(r.ok){API_BASE='http://127.0.0.1:'+p;return API_BASE}}catch(e){}}API_BASE='http://127.0.0.1:47821';return API_BASE}
+function showSync(){const b=$('#syncBadge');if(!b)return;b.classList.remove('hidden');b.className='sync-badge'+(online?'':' off');b.textContent=online?'Синхронизация с приложением включена':'Нет связи с приложением — правки только в этом браузере'}
+async function load(){const base=await apiBase();try{const r=await fetch(base+'/api/db',{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();db=(t&&t.trim().startsWith('{'))?JSON.parse(t):blank();online=true;rev=+(r.headers.get('X-Rev')||0)}catch(e){online=false;try{db=JSON.parse(localStorage.getItem('shkola_online_v3'))||blank()}catch(_){db=blank()}}if(!db.users)db=blank();if(!Array.isArray(db.teacherAssignments))db.teacherAssignments=[];$('#firstAdmin').classList.toggle('hidden',db.users.length>0);showSync()}
+function save(){localStorage.setItem('shkola_online_v3',JSON.stringify(db));if(!online)return;clearTimeout(pushTimer);pushTimer=setTimeout(push,300)}
+async function push(){const base=await apiBase();try{const r=await fetch(base+'/api/db',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});if(!r.ok)throw 0;online=true;rev=+(r.headers.get('X-Rev')||rev)}catch(e){online=false}showSync()}
+async function poll(){const busy=$('#modalRoot').innerHTML!==''||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);if(online&&!busy){const base=await apiBase();try{const r=await fetch(base+'/api/rev',{cache:'no-store'});if(r.ok){const v=+(await r.text());if(v>rev){rev=v;await load();renderPage()}}}catch(e){online=false;showSync()}}setTimeout(poll,3000)}
 function toast(s){$('#toastRoot').innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>$('#toastRoot').innerHTML='',2600)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function initials(s){return String(s||'?').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
@@ -334,7 +345,7 @@ function teacherSubjectIds(){return [...new Set(teacherAssignments(current.id).m
 function id(){return Math.random().toString(36).slice(2,10)}
 function enter(u){current=u;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#userName').textContent=u.name;$('#userRole').textContent=roles[u.role];$('#userAvatar').textContent=initials(u.name);$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});renderNav();go('home')}
 function logout(){current=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#loginPass').value=''}
-function renderNav(){let items=navByRole[current.role]||[];$('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Данные сохранены на этом компьютере</div>`}
+function renderNav(){let items=navByRole[current.role]||[];$('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Данные синхронизированы с приложением</div>`}
 function go(p){page=p;renderNav();renderPage()}
 function head(kicker,title,desc,actions=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div><div class="head-actions">${actions}</div></div>`}
 function stat(label,value,note,icon){return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
@@ -412,14 +423,14 @@ function simpleModal(type){let title={class:'Новый класс',subject:'Н�
 function saveSimple(t){let n=$('#sName').value.trim();if(!n)return toast('Введите название');let obj={id:id(),name:n};if(t==='subject')obj.short=$('#sShort').value;if(t==='room')obj.kind=$('#sKind').value;db[{class:'classes',subject:'subjects',room:'rooms'}[t]].push(obj);save();closeModal();renderPage();toast('Запись добавлена')}
 function deleteClass(cid){if(students().some(s=>s.classId===cid))return toast('Сначала переведите учеников из этого класса');deleteSimple('classes',cid)}
 function deleteSimple(k,x){if(!confirm('Удалить запись?'))return;db[k]=db[k].filter(o=>o.id!==x);save();renderPage()}
-function reportsPage(){let total=students().length,withGrades=students().filter(s=>db.grades.some(g=>g.studentId===s.id)).length;return head('Контроль и аналитика','Отчёты и экспорт','Сводные показатели и выгрузка данных школы.')+`<div class="grid stats">${stat('Учащиеся',total,'в системе','♙')}${stat('С оценками',withGrades,'имеют записи в журнале','▤')}${stat('Посещаемость',db.attendance.length,'отметок внесено','✓')}${stat('Задания',db.tasks.length,'опубликовано','✎')}</div>`+card('Экспорт данных',`<div class="list"><div class="list-row"><div class="list-icon">▤</div><div style="flex:1"><b>Электронный журнал</b><small>Оценки, даты, предметы и ученики в CSV.</small></div><button class="btn secondary small" onclick="exportGrades()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">✓</div><div style="flex:1"><b>Посещаемость</b><small>Список отметок о присутствии.</small></div><button class="btn secondary small" onclick="exportAttendance()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">♙</div><div style="flex:1"><b>Пользователи</b><small>Список учётных записей без паролей.</small></div><button class="btn secondary small" onclick="exportUsers()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">⚙</div><div style="flex:1"><b>Резервная копия</b><small>Полная локальная база в JSON.</small></div><button class="btn secondary small" onclick="backup()">Скачать JSON</button></div></div>`)+`<div class="notice">Данные хранятся на этом компьютере. Регулярно создавайте резервную копию.</div>`}
+function reportsPage(){let total=students().length,withGrades=students().filter(s=>db.grades.some(g=>g.studentId===s.id)).length;return head('Контроль и аналитика','Отчёты и экспорт','Сводные показатели и выгрузка данных школы.')+`<div class="grid stats">${stat('Учащиеся',total,'в системе','♙')}${stat('С оценками',withGrades,'имеют записи в журнале','▤')}${stat('Посещаемость',db.attendance.length,'отметок внесено','✓')}${stat('Задания',db.tasks.length,'опубликовано','✎')}</div>`+card('Экспорт данных',`<div class="list"><div class="list-row"><div class="list-icon">▤</div><div style="flex:1"><b>Электронный журнал</b><small>Оценки, даты, предметы и ученики в CSV.</small></div><button class="btn secondary small" onclick="exportGrades()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">✓</div><div style="flex:1"><b>Посещаемость</b><small>Список отметок о присутствии.</small></div><button class="btn secondary small" onclick="exportAttendance()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">♙</div><div style="flex:1"><b>Пользователи</b><small>Список учётных записей без паролей.</small></div><button class="btn secondary small" onclick="exportUsers()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">⚙</div><div style="flex:1"><b>Резервная копия</b><small>Полная локальная база в JSON.</small></div><button class="btn secondary small" onclick="backup()">Скачать JSON</button></div></div>`)+`<div class="notice">Данные хранятся в общем файле приложения. Регулярно создавайте резервную копию.</div>`}
 let importPreview=null;
 function dataPage(){return head('Управление данными','Импорт и данные','Загружайте списки, оценки и расписание из CSV или восстанавливайте полную базу из JSON.')+
 card('Импорт файла',`<div class="notice">Сначала выберите тип данных и файл. Система покажет предварительный просмотр и проверит строки. Импорт выполняется только после вашего подтверждения.</div>
 <div class="form-grid"><div class="field"><label>Что загружаем</label><select id="importType"><option value="json">Полная резервная копия (JSON)</option><option value="students">Ученики (CSV)</option><option value="classes">Классы (CSV)</option><option value="subjects">Предметы (CSV)</option><option value="grades">Оценки (CSV)</option><option value="lessons">Расписание уроков (CSV)</option><option value="attendance">Посещаемость (CSV)</option><option value="tasks">Домашние задания (CSV)</option></select></div><div class="field"><label>Режим загрузки</label><select id="importMode"><option value="merge">Объединить с текущими данными</option><option value="replace">Заменить соответствующий раздел</option></select></div></div>
 <div class="field"><label>Файл CSV или JSON</label><input id="importFile" type="file" accept=".csv,.json,application/json,text/csv"></div><div class="form-actions"><button class="btn" onclick="readImportFile()">Проверить и показать данные</button><button class="btn ghost" onclick="downloadTemplate()">Скачать шаблон CSV</button></div><div id="importPreview" style="margin-top:16px"></div>`)+
 card('Форматы и подсказки',`<div class="list"><div class="list-row"><div class="list-icon">♙</div><div><b>Ученики</b><small>Колонки: ФИО;Класс;Логин. Класс должен существовать. Для новых аккаунтов задайте пароль позже в разделе пользователей.</small></div></div><div class="list-row"><div class="list-icon">▤</div><div><b>Оценки</b><small>Колонки: Ученик;Предмет;Дата;Оценка;Вид работы;Комментарий. Ученик и предмет должны быть созданы заранее.</small></div></div><div class="list-row"><div class="list-icon">▦</div><div><b>Расписание</b><small>Колонки: Класс;Предмет;Дата;Время;Кабинет;Учитель. Класс и предмет должны существовать заранее.</small></div></div><div class="list-row"><div class="list-icon">⚙</div><div><b>JSON</b><small>Восстанавливает структуру базы из файла резервной копии, созданной этой платформой.</small></div></div></div>`)+
-`<div class="notice">Это локальная демонстрационная версия: импорт и данные доступны только на этом компьютере. Не загружайте реальные пароли или чувствительные персональные данные.</div>`}
+`<div class="notice">Это локальная демонстрационная версия: база лежит на этом компьютере. Не загружайте реальные пароли или чувствительные персональные данные.</div>`}
 function parseCSV(text){let first=text.replace(/^\uFEFF/,'').split(/\r?\n/,1)[0]||'',sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=!q;else if(c===sep&&!q){row.push(cell.trim());cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(x=>x!==''))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell.trim());if(row.some(x=>x!==''))rows.push(row);if(rows.length<2)throw Error('В CSV нет строк с данными');let headers=rows.shift().map(h=>h.trim().toLowerCase());return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||''])))}
 function field(o,...names){for(let n of names){let k=Object.keys(o).find(x=>x.toLowerCase()===n.toLowerCase());if(k)return o[k]}return ''}
 async function readImportFile(){let f=$('#importFile').files[0],type=$('#importType').value;if(!f)return toast('Сначала выберите файл');try{let raw=await f.text();if(type==='json'){let obj=JSON.parse(raw);let required=['users','classes','subjects','rooms','grades','lessons','tasks','attendance','news'];if(!obj||!required.every(k=>Array.isArray(obj[k]))||!(obj.teacherAssignments===undefined||Array.isArray(obj.teacherAssignments)))throw Error('Файл не похож на резервную копию Школы Онлайн');importPreview={type,raw:obj};$('#importPreview').innerHTML=`<div class="notice"><b>JSON-файл распознан.</b> Пользователей: ${obj.users.length}; классов: ${obj.classes.length}; оценок: ${obj.grades.length}; уроков: ${obj.lessons.length}.</div><button class="btn" onclick="applyImport()">Импортировать базу</button>`;return}
@@ -443,16 +454,67 @@ function exportUsers(){csv('users.csv',[['ФИО','Роль','Логин','Кл�
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='shkola-online-backup.json';a.click();URL.revokeObjectURL(u)}
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();let login=$('#loginName').value.trim(),pass=$('#loginPass').value;if(!db.users.length){let u={id:id(),name:'Администратор школы',login,pass,role:'admin'};db.users.push(u);save();enter(u);toast('Создан первый администратор')}else{let u=db.users.find(x=>x.login===login&&x.pass===pass);if(!u)return toast('Неверный логин или пароль');enter(u)}});
 document.querySelector('.top-right .btn').addEventListener('click',logout);
-load();
+(async()=>{await load();poll()})();
 </script></body></html>"##;
+
+static REV: AtomicU64 = AtomicU64::new(1);
+
+const CORS: &str = "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, PUT, OPTIONS\r\nAccess-Control-Allow-Headers: content-type\r\nAccess-Control-Expose-Headers: X-Rev\r\n";
 
 fn data_dir() -> PathBuf {
     let base = std::env::var("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|_| std::env::temp_dir());
     let dir = base.join("ShkolaOnline");
-    let _ = std::fs::create_dir_all(&dir);
+    let _ = fs::create_dir_all(&dir);
     dir
+}
+
+fn db_file() -> PathBuf {
+    data_dir().join("db.json")
+}
+
+fn find_headers_end(buf: &[u8]) -> Option<usize> {
+    buf.windows(4).position(|w| w == b"\r\n\r\n").map(|p| p + 4)
+}
+
+fn content_length(head: &str) -> usize {
+    head.lines()
+        .find_map(|l| {
+            l.to_ascii_lowercase()
+                .strip_prefix("content-length:")
+                .map(|v| v.trim().parse().unwrap_or(0))
+        })
+        .unwrap_or(0)
+}
+
+fn read_request(stream: &mut TcpStream) -> Option<(String, Vec<u8>)> {
+    let mut buf = Vec::new();
+    let mut chunk = [0u8; 8192];
+    loop {
+        let n = stream.read(&mut chunk).ok()?;
+        if n == 0 {
+            return None;
+        }
+        buf.extend_from_slice(&chunk[..n]);
+        if let Some(pos) = find_headers_end(&buf) {
+            let head = String::from_utf8_lossy(&buf[..pos]).to_string();
+            let need = content_length(&head);
+            let mut body = buf[pos..].to_vec();
+            while body.len() < need {
+                let n = stream.read(&mut chunk).ok()?;
+                if n == 0 {
+                    break;
+                }
+                body.extend_from_slice(&chunk[..n]);
+            }
+            body.truncate(need);
+            return Some((head, body));
+        }
+        if buf.len() > 8 * 1024 * 1024 {
+            return None;
+        }
+    }
 }
 
 fn start_server() -> u16 {
@@ -469,27 +531,60 @@ fn start_server() -> u16 {
     thread::spawn(move || {
         for stream in listener.incoming() {
             let Ok(mut stream) = stream else { continue };
-            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
-            let mut buf = [0u8; 4096];
-            let n = stream.read(&mut buf).unwrap_or(0);
-            let req = String::from_utf8_lossy(&buf[..n]).to_string();
-            let path = req
-                .split_whitespace()
-                .nth(1)
+            let _ = stream.set_read_timeout(Some(Duration::from_secs(10)));
+            let Some((head, body)) = read_request(&mut stream) else { continue };
+
+            let mut parts = head.lines().next().unwrap_or("").split_whitespace();
+            let method = parts.next().unwrap_or("").to_string();
+            let path = parts
+                .next()
                 .unwrap_or("/")
                 .split('?')
                 .next()
                 .unwrap_or("/")
                 .to_string();
 
-            let response = if path == "/" || path == "/index.html" {
-                format!(
-                    "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n{}",
+            let rev = REV.load(Ordering::SeqCst);
+
+            let response = match (method.as_str(), path.as_str()) {
+                ("OPTIONS", _) => {
+                    format!("HTTP/1.1 204 No Content\r\n{CORS}Connection: close\r\n\r\n")
+                }
+                ("GET", "/api/rev") => {
+                    let b = rev.to_string();
+                    format!(
+                        "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {}\r\nX-Rev: {rev}\r\n{CORS}Cache-Control: no-store\r\nConnection: close\r\n\r\n{b}",
+                        b.len()
+                    )
+                }
+                ("GET", "/api/db") => {
+                    let b = fs::read_to_string(db_file()).unwrap_or_else(|_| "{}".to_string());
+                    format!(
+                        "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nX-Rev: {rev}\r\n{CORS}Cache-Control: no-store\r\nConnection: close\r\n\r\n{b}",
+                        b.len()
+                    )
+                }
+                ("PUT", "/api/db") => {
+                    let file = db_file();
+                    let tmp = file.with_extension("json.tmp");
+                    let ok = fs::write(&tmp, &body).is_ok() && fs::rename(&tmp, &file).is_ok();
+                    if ok {
+                        let new_rev = REV.fetch_add(1, Ordering::SeqCst) + 1;
+                        format!(
+                            "HTTP/1.1 204 No Content\r\nX-Rev: {new_rev}\r\n{CORS}Connection: close\r\n\r\n"
+                        )
+                    } else {
+                        format!(
+                            "HTTP/1.1 500 Internal Server Error\r\n{CORS}Content-Length: 0\r\nConnection: close\r\n\r\n"
+                        )
+                    }
+                }
+                ("GET", "/") | ("GET", "/index.html") => format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\n{CORS}Cache-Control: no-store\r\nConnection: close\r\n\r\n{}",
                     INDEX_HTML.len(),
                     INDEX_HTML
-                )
-            } else {
-                "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n".to_string()
+                ),
+                _ => format!("HTTP/1.1 204 No Content\r\n{CORS}Connection: close\r\n\r\n"),
             };
 
             let _ = stream.write_all(response.as_bytes());
@@ -506,7 +601,7 @@ fn main() {
     let port = start_server();
     let url = format!("http://127.0.0.1:{port}/");
 
-    let event_loop = EventLoop::new();
+    let event_loop: EventLoop<()> = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title("Школа Онлайн — учебный портал")
         .with_inner_size(LogicalSize::new(1440.0, 900.0))
@@ -514,7 +609,7 @@ fn main() {
         .build(&event_loop)
         .expect("не удалось создать окно");
 
-    let _webview = WebViewBuilder::new()
+    let _webview: WebView = WebViewBuilder::new()
         .with_url(url)
         .build(&window)
         .expect("не удалось создать WebView (нужен WebView2 Runtime)");
