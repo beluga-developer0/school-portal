@@ -1,7 +1,38 @@
 name: Build Android APK
 on: [workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install NDK
+        run: |
+          sdkmanager "ndk;27.2.12479018"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> $GITHUB_ENV
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - name: Prepare frontend and icon
+        run: |
+          mkdir -p android/dist
+          rsync -av --exclude='android' --exclude='.git' --exclude='.github' ./ android/dist/
+          python3 -c "import zlib,struct;w=h=512;raw=b''.join(b'\x00'+b'\x25\x63\xeb\xff'*w for _ in range(h));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));open('android/icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))"
+      - name: Build APK
+        working-directory: android
+        run: |
+          npx --yes @tauri-apps/cli@latest icon icon.png
+          npx --yes @tauri-apps/cli@latest android init --ci
+          npx --yes @tauri-apps/cli@latest android build --apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shkola-online-apk
+          path: android/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
