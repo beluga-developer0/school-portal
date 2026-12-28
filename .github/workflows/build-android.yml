@@ -36,6 +36,18 @@ jobs:
           cp package.json ../package.json
           npx tauri icon icon.png
           npx tauri android init --ci
+          python3 -c "
+          import os
+          from PIL import Image
+          img = Image.open('icon.png').convert('RGBA')
+          sizes = {'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192}
+          for folder, sz in sizes.items():
+              d = f'src-tauri/gen/android/app/src/main/res/{folder}'
+              os.makedirs(d, exist_ok=True)
+              resized = img.resize((sz, sz))
+              for name in ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']:
+                  resized.save(f'{d}/{name}', format='PNG')
+          "
           sed -i 's/<application/<uses-permission android:name="android.permission.POST_NOTIFICATIONS"\/>\n    <application/' src-tauri/gen/android/app/src/main/AndroidManifest.xml
           npx tauri android build --apk --target aarch64
       - name: Sign APK
