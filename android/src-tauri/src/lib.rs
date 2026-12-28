@@ -1,173 +1,126 @@
-use serde::Deserialize;
-use std::collections::HashSet;
-use std::fs;
-use std::sync::{Arc, Mutex};
-use std::time::Duration;
 use tauri::webview::PageLoadEvent;
-use tauri::{Manager, State};
-use tauri_plugin_notification::NotificationExt;
-
-#[derive(Default)]
-struct ActiveUser {
-    login: String,
-    id: String,
-}
-
-struct AppState {
-    user: Arc<Mutex<ActiveUser>>,
-}
-
-#[derive(Deserialize)]
-struct ApiResponse {
-    notifications: Option<Vec<PushItem>>,
-}
-
-#[derive(Deserialize)]
-struct PushItem {
-    id: String,
-    target: String,
-    title: String,
-    body: String,
-}
-
-#[tauri::command]
-fn set_active_user(state: State<'_, AppState>, login: String, id: String) {
-    if let Ok(mut u) = state.user.lock() {
-        u.login = login.trim().to_string();
-        u.id = id.trim().to_string();
-    }
-}
 
 const INIT_SCRIPT: &str = r#"
 (function() {
-    if (window.__shkolaHooked) return;
-    window.__shkolaHooked = true;
+    if (window.__shkolaPushInit) return;
+    window.__shkolaPushInit = true;
 
-    function syncUser(u) {
-        if (!u || typeof u !== 'object') return;
-        const login = String(u.login || '');
-        const id = String(u.id || '');
-        if ((login || id) && window.__TAURI__?.core?.invoke) {
-            window.__TAURI__.core.invoke('set_active_user', { login, id }).catch(() => {});
-        }
-    }
+    const API_URL = "https://script.google.com/macros/s/AKfycbwNKf-VKZukYHuL-dRql6WfjFC-LeDcsHn-Px6P80m81YiJkP9MeWB_FycxIQO-n6Oj/exec";
 
-    function scanStorage() {
+    async function showNativePush(title, body) {
         try {
-            for (let i = 0; i < localStorage.length; i++) {
-                const val = localStorage.getItem(localStorage.key(i));
-                if (val && val.startsWith('{')) {
-                    const parsed = JSON.parse(val);
-                    if (parsed.login || parsed.id) syncUser(parsed);
-                    if (parsed.user) syncUser(parsed.user);
-                    if (parsed.currentUser) syncUser(parsed.currentUser);
+            if (window.__TAURI__?.notification) {
+                let ok = await window.__TAURI__.notification.isPermissionGranted();
+                if (!ok) {
+                    const perm = await window.__TAURI__.notification.requestPermission();
+                    ok = (perm === 'granted');
+                }
+                if (ok) {
+                    window.__TAURI__.notification.sendNotification({ title, body });
                 }
             }
         } catch (e) {}
     }
 
-    scanStorage();
-    setInterval(scanStorage, 3000);
+    function decodeTokenId(token) {
+        try {
+            if (typeof token !== 'string' || !token.includes('.')) return '';
+            const b64 = token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+            const json = JSON.parse(atob(b64));
+            return json && json.id ? String(json.id).trim() : '';
+        } catch (e) {
+            return '';
+        }
+    }
 
+    function getCurrentUser() {
+        let login = window.__shkolaUserLogin || '';
+        let id = window.__shkolaUserId || '';
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const val = localStorage.getItem(localStorage.key(i)) || '';
+                // 1. Декодируем ID напрямую из токена сессии
+                const tid = decodeTokenId(val.replace(/^"|"$/g, ''));
+                if (tid) id = tid;
+
+                // 2. Проверяем JSON-объекты на наличие login и id
+                if (val.startsWith('{')) {
+                    const p = JSON.parse(val);
+                    if (p.token) {
+                        const fromToken = decodeTokenId(p.token);
+                        if (fromToken) id = fromToken;
+                    }
+                    const u = p.currentUser || p.user || p;
+                    if (u && typeof u === 'object') {
+                        if (u.login) login = String(u.login).trim();
+                        if (u.id) id = String(u.id).trim();
+                    }
+                }
+            }
+        } catch (e) {}
+        return { login, id };
+    }
+
+    // Перехватываем ответы login и bootstrap, чтобы сразу сохранить login и id
     const origFetch = window.fetch;
     window.fetch = async function(...args) {
         const res = await origFetch.apply(this, args);
         try {
             const data = await res.clone().json();
-            if (data && data.user) syncUser(data.user);
-            if (data && data.currentUser) syncUser(data.currentUser);
+            const u = data?.user || data?.currentUser;
+            if (u) {
+                if (u.login) window.__shkolaUserLogin = String(u.login).trim();
+                if (u.id) window.__shkolaUserId = String(u.id).trim();
+            }
         } catch (e) {}
         return res;
     };
+
+    async function pollNotifications() {
+        try {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+            if (!data || !Array.isArray(data.notifications)) return;
+
+            const seen = JSON.parse(localStorage.getItem('shkola_seen_pushes') || '[]');
+            const user = getCurrentUser();
+            let changed = false;
+
+            for (const item of data.notifications) {
+                const id = String(item.id || '').trim();
+                const target = String(item.target || '').trim();
+                if (!id || seen.includes(id)) continue;
+
+                const isForMe = target.toLowerCase() === 'all'
+                    || (user.login && target === user.login)
+                    || (user.id && target === user.id);
+
+                if (isForMe) {
+                    seen.push(id);
+                    changed = true;
+                    await showNativePush(item.title || 'Школа Онлайн', item.body || '');
+                }
+            }
+
+            if (changed) {
+                localStorage.setItem('shkola_seen_pushes', JSON.stringify(seen.slice(-200)));
+            }
+        } catch (e) {}
+    }
+
+    setTimeout(pollNotifications, 2000);
+    setInterval(pollNotifications, 15000);
 })();
 "#;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let active_user = Arc::new(Mutex::new(ActiveUser::default()));
-    let bg_user = active_user.clone();
-
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
-        .manage(AppState { user: active_user })
-        .invoke_handler(tauri::generate_handler![set_active_user])
         .on_page_load(|window, payload| {
             if let PageLoadEvent::Finished = payload.event() {
                 let _ = window.eval(INIT_SCRIPT);
             }
-        })
-        .setup(move |app| {
-            let handle = app.handle().clone();
-
-            tauri::async_runtime::spawn(async move {
-                let _ = handle.notification().request_permission();
-
-                let state_file = handle
-                    .path()
-                    .app_data_dir()
-                    .unwrap_or_else(|_| std::env::temp_dir())
-                    .join("seen_pushes.json");
-
-                if let Some(parent) = state_file.parent() {
-                    let _ = fs::create_dir_all(parent);
-                }
-
-                let mut seen: HashSet<String> = fs::read_to_string(&state_file)
-                    .ok()
-                    .and_then(|s| serde_json::from_str(&s).ok())
-                    .unwrap_or_default();
-
-                let client = reqwest::Client::builder()
-                    .user_agent("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36")
-                    .build()
-                    .unwrap_or_else(|_| reqwest::Client::new());
-
-                let url = "https://script.google.com/macros/s/AKfycbwNKf-VKZukYHuL-dRql6WfjFC-LeDcsHn-Px6P80m81YiJkP9MeWB_FycxIQO-n6Oj/exec";
-
-                loop {
-                    let (cur_login, cur_id) = bg_user
-                        .lock()
-                        .map(|u| (u.login.clone(), u.id.clone()))
-                        .unwrap_or_default();
-
-                    if let Ok(resp) = client.get(url).send().await {
-                        if let Ok(data) = resp.json::<ApiResponse>().await {
-                            if let Some(list) = data.notifications {
-                                let mut updated = false;
-                                for item in list {
-                                    let id = item.id.trim().to_string();
-                                    let target = item.target.trim();
-                                    if id.is_empty() || seen.contains(&id) {
-                                        continue;
-                                    }
-
-                                    let is_for_me = target.eq_ignore_ascii_case("all")
-                                        || (!cur_login.is_empty() && target == cur_login)
-                                        || (!cur_id.is_empty() && target == cur_id);
-
-                                    if is_for_me {
-                                        seen.insert(id);
-                                        updated = true;
-                                        let _ = handle
-                                            .notification()
-                                            .builder()
-                                            .title(&item.title)
-                                            .body(&item.body)
-                                            .show();
-                                    }
-                                }
-                                if updated {
-                                    if let Ok(json) = serde_json::to_string(&seen) {
-                                        let _ = fs::write(&state_file, json);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    tokio::time::sleep(Duration::from_secs(10)).await;
-                }
-            });
-            Ok(())
         })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
