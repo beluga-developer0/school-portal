@@ -13,6 +13,11 @@ jobs:
       - name: Скачать код
         uses: actions/checkout@v4
 
+      - name: Подготовить иконку из icon.png
+        run: |
+          pip install pillow
+          python -c "from PIL import Image; Image.open('icon.png').save('icon.ico', format='ICO', sizes=[(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (16, 16)])"
+
       - name: Установить Rust
         uses: dtolnay/rust-toolchain@stable
 
@@ -22,5 +27,5 @@ jobs:
       - name: Загрузить готовый файл
         uses: actions/upload-artifact@v4
         with:
-          name: loving-tennis-windows
-          path: target/release/loving_tennis_app.exe
+          name: shkola-online-windows
+          path: target/release/shkola-online.exe
