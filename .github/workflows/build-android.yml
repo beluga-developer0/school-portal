@@ -25,7 +25,8 @@ jobs:
         run: |
           mkdir -p android/dist
           echo '<!doctype html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">Загрузка Школы Онлайн...</body></html>' > android/dist/index.html
-          cp icon.png android/icon.png
+          pip install pillow
+          python3 -c "from PIL import Image; Image.open('icon.png').convert('RGBA').resize((512, 512)).save('android/icon.png', format='PNG')"
       - name: Build APK
         working-directory: android
         run: |
