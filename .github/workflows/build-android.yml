@@ -36,6 +36,8 @@ jobs:
           cp package.json ../package.json
           npx tauri icon icon.png
           npx tauri android init --ci
+          rm -rf src-tauri/gen/android/app/src/main/res/mipmap-anydpi*
+          rm -f src-tauri/gen/android/app/src/main/res/drawable*/ic_launcher*
           python3 -c "
           import os
           from PIL import Image
@@ -45,7 +47,7 @@ jobs:
               d = f'src-tauri/gen/android/app/src/main/res/{folder}'
               os.makedirs(d, exist_ok=True)
               resized = img.resize((sz, sz))
-              for name in ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']:
+              for name in ['ic_launcher.png', 'ic_launcher_round.png']:
                   resized.save(f'{d}/{name}', format='PNG')
           "
           sed -i 's/<application/<uses-permission android:name="android.permission.POST_NOTIFICATIONS"\/>\n    <application/' src-tauri/gen/android/app/src/main/AndroidManifest.xml
