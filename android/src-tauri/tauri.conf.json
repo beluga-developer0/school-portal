@@ -1,7 +1,7 @@
 {
   "$schema": "https://tauri.app",
   "productName": "Школа Онлайн",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "com.shkola.online",
   "build": {
     "frontendDist": "../dist"
@@ -12,7 +12,7 @@
       {
         "label": "main",
         "title": "Школа Онлайн",
-        "url": "https://mint-steel-u0pe7.ship.place/"
+        "url": "https://beluga-developer0.github.io/school-portal/"
       }
     ],
     "security": {
