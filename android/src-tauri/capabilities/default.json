@@ -4,7 +4,7 @@
   "description": "Default capabilities for Shkola Online",
   "windows": ["main"],
   "remote": {
-    "urls": ["https://mint-steel-u0pe7.ship.place*"],
+    "urls": ["https://beluga-developer0.github.io/school-portal*"],
     "permissions": [
       "notification:default"
     ]
