@@ -35,8 +35,14 @@ jobs:
           cp package.json ../package.json
           npx tauri icon icon.png
           npx tauri android init --ci
-          npx tauri android build --apk --debug --target aarch64
+          npx tauri android build --apk --target aarch64
+      - name: Sign APK
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          APK_FILE=$(find android/src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out shkola-online-release.apk "$APK_FILE"
       - uses: actions/upload-artifact@v4
         with:
           name: shkola-online-apk
-          path: android/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          path: shkola-online-release.apk
