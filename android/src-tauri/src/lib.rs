@@ -3,6 +3,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
+use tauri::webview::PageLoadEvent;
 use tauri::{Manager, State};
 use tauri_plugin_notification::NotificationExt;
 
@@ -37,60 +38,66 @@ fn set_active_user(state: State<'_, AppState>, login: String, id: String) {
     }
 }
 
+const INIT_SCRIPT: &str = r#"
+(function() {
+    if (window.__shkolaHooked) return;
+    window.__shkolaHooked = true;
+
+    function syncUser(u) {
+        if (!u || typeof u !== 'object') return;
+        const login = String(u.login || '');
+        const id = String(u.id || '');
+        if ((login || id) && window.__TAURI__?.core?.invoke) {
+            window.__TAURI__.core.invoke('set_active_user', { login, id }).catch(() => {});
+        }
+    }
+
+    function scanStorage() {
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const val = localStorage.getItem(localStorage.key(i));
+                if (val && val.startsWith('{')) {
+                    const parsed = JSON.parse(val);
+                    if (parsed.login || parsed.id) syncUser(parsed);
+                    if (parsed.user) syncUser(parsed.user);
+                    if (parsed.currentUser) syncUser(parsed.currentUser);
+                }
+            }
+        } catch (e) {}
+    }
+
+    scanStorage();
+    setInterval(scanStorage, 5000);
+
+    const origFetch = window.fetch;
+    window.fetch = async function(...args) {
+        const res = await origFetch.apply(this, args);
+        try {
+            const data = await res.clone().json();
+            if (data && data.user) syncUser(data.user);
+            if (data && data.currentUser) syncUser(data.currentUser);
+        } catch (e) {}
+        return res;
+    };
+})();
+"#;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let active_user = Arc::new(Mutex::new(ActiveUser::default()));
     let bg_user = active_user.clone();
 
-    let init_script = r#"
-        (function() {
-            function syncUser(u) {
-                if (!u || typeof u !== 'object') return;
-                const login = String(u.login || '');
-                const id = String(u.id || '');
-                if ((login || id) && window.__TAURI__?.core?.invoke) {
-                    window.__TAURI__.core.invoke('set_active_user', { login, id }).catch(() => {});
-                }
-            }
-
-            // 1. Проверяем сохранённые данные в localStorage при открытии
-            try {
-                for (let i = 0; i < localStorage.length; i++) {
-                    const val = localStorage.getItem(localStorage.key(i));
-                    if (val && val.startsWith('{')) {
-                        const parsed = JSON.parse(val);
-                        if (parsed.login || parsed.id) syncUser(parsed);
-                        if (parsed.user) syncUser(parsed.user);
-                        if (parsed.currentUser) syncUser(parsed.currentUser);
-                    }
-                }
-            } catch (e) {}
-
-            // 2. Перехватываем вход и обновление данных (login / bootstrap)
-            const origFetch = window.fetch;
-            window.fetch = async function(...args) {
-                const res = await origFetch.apply(this, args);
-                try {
-                    const data = await res.clone().json();
-                    if (data && data.user) syncUser(data.user);
-                    if (data && data.currentUser) syncUser(data.currentUser);
-                } catch (e) {}
-                return res;
-            };
-        })();
-    "#;
-
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
         .manage(AppState { user: active_user })
         .invoke_handler(tauri::generate_handler![set_active_user])
+        .on_page_load(|window, payload| {
+            if let PageLoadEvent::Finished = payload.event() {
+                let _ = window.eval(INIT_SCRIPT);
+            }
+        })
         .setup(move |app| {
             let handle = app.handle().clone();
-
-            // Внедряем скрипт отслеживания текущего пользователя в главное окно
-            if let Some(window) = handle.get_webview_window("main") {
-                let _ = window.eval(init_script);
-            }
 
             tauri::async_runtime::spawn(async move {
                 let _ = handle.notification().request_permission();
@@ -111,7 +118,7 @@ pub fn run() {
                     .unwrap_or_default();
 
                 let client = reqwest::Client::new();
-                let url = "https://google.com";
+                let url = "https://script.google.com/macros/s/AKfycbwNKf-VKZukYHuL-dRql6WfjFC-LeDcsHn-Px6P80m81YiJkP9MeWB_FycxIQO-n6Oj/exec";
 
                 loop {
                     let (cur_login, cur_id) = bg_user
@@ -153,7 +160,7 @@ pub fn run() {
                             }
                         }
                     }
-                    tokio::time::sleep(Duration::from_secs(30)).await;
+                    tokio::time::sleep(Duration::from_secs(15)).await;
                 }
             });
             Ok(())
