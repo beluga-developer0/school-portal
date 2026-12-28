@@ -7,166 +7,47 @@
 :root{--blue:#2463eb;--navy:#172b4d;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--bg:#f4f7fb;--white:#fff;--cyan:#eaf3ff;--green:#16a36a;--red:#e05252;--amber:#d28a16;--shadow:0 10px 28px rgba(27,53,92,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
 .login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.login-art{background:linear-gradient(145deg,#173b8f,#2463eb 60%,#53a7ff);color:#fff;padding:7vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.login-art:after,.login-art:before{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:520px;height:520px;right:-170px;bottom:-180px}.login-art:before{width:360px;height:360px;right:80px;bottom:-220px}.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{display:inline-grid;place-items:center;background:#fff;color:var(--blue);width:34px;height:34px;border-radius:11px;margin-right:10px}.art-copy{max-width:510px;position:relative;z-index:1}.art-copy h1{font-size:clamp(34px,4vw,58px);line-height:1.05;margin:0 0 18px}.art-copy p{font-size:17px;color:#e3edff;max-width:440px}.art-foot{color:#d5e4ff;font-size:12px}.login-panel{display:grid;place-items:center;padding:32px}.login-box{width:min(410px,100%)}.login-box h2{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:650;font-size:13px}.field input,.field select,.field textarea,.toolbar select,.toolbar input{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb18}.btn{border-radius:10px;padding:10px 15px;font-weight:700;background:var(--blue);color:#fff;box-shadow:0 5px 12px #2463eb20}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#edf3ff;color:#2459c5;box-shadow:none}.btn.ghost{background:#fff;color:#42526b;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0f0;color:#c33;box-shadow:none}.btn.small{padding:7px 10px;font-size:12px}.demo-note{background:#f3f7ff;border:1px solid #dce8ff;color:#536783;border-radius:12px;padding:12px;margin-top:18px;font-size:12px}
-.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top-brand{font-size:17px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2463eb,#58a5ff);display:grid;place-items:center;color:#fff;font-weight:900}.top-right{display:flex;align-items:center;gap:12px}.user-chip{display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:#2459c5;display:grid;place-items:center;font-weight:800}.user-meta{line-height:1.25}.user-meta b{display:block;font-size:12px}.user-meta small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:5px}.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9aa7b8;font-weight:800;padding:12px 12px 6px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#53647c;font-weight:650;text-align:left;background:transparent;width:100%}.nav .ico{width:19px;text-align:center;font-size:16px}.nav:hover{background:#f4f7fc}.nav.active{background:#eaf1ff;color:#2058cf}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 0;color:#8b98a9;font-size:11px}.main{padding:28px;max-width:1600px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px}.page-head h1{font-size:26px;margin:4px 0 5px;color:var(--navy)}.page-head p{margin:0;color:var(--muted)}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;color:var(--navy);margin:8px 0 1px}.stat small{color:#8a98aa}.stat-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center;color:var(--blue);font-size:17px}.two{grid-template-columns:1.3fr .7fr}.card{padding:18px;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.card-head h3{margin:0;font-size:15px;color:var(--navy)}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar select,.toolbar input{width:auto;min-width:145px;padding:9px 10px;font-size:12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#66758b;font-weight:750;text-align:left;padding:12px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}td{padding:10px 11px;border-bottom:1px solid #edf0f5;background:#fff}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.student-cell{display:flex;align-items:center;gap:9px;min-width:180px}.mini-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#edf3ff;color:#315fba;font-size:10px;font-weight:800}.grade{display:inline-grid;place-items:center;min-width:29px;height:28px;border-radius:8px;font-weight:800;border:1px solid transparent;cursor:pointer}.g5{background:#e5f7ed;color:#14844e}.g4{background:#edf5ff;color:#2865c8}.g3{background:#fff5df;color:#a96d09}.g2{background:#fff0f0;color:#c54242}.g0,.gН,.gЗЧ{background:#f0f2f5;color:#526072}.grade:hover{outline:2px solid #2463eb44}.grade-stack{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:76px}.grade-add{border:1px dashed #b9c9e5;background:#f8faff;color:#3568c7;border-radius:7px;min-width:25px;height:25px;font-weight:800}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#eef3fb;color:#65758a}.pill.green{background:#e8f8ef;color:#17844f}.pill.amber{background:#fff5df;color:#a66a0a}.pill.red{background:#fff0f0;color:#c54444}.list{display:grid;gap:10px}.list-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #eef1f5}.list-row:last-child{border:0}.list-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center}.list-row b{display:block;font-size:12px}.list-row small{color:var(--muted)}.empty{padding:35px 20px;text-align:center;color:#8794a6}.empty b{display:block;color:#52637b;margin-bottom:5px}.notice{padding:12px 14px;background:#eff6ff;border:1px solid #dceaff;color:#526a8e;border-radius:10px;font-size:12px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .field{margin:8px 0}.form-actions{display:flex;gap:8px;margin-top:12px}.day-card{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;margin-bottom:9px;background:#fff}.day-time{font-weight:800;color:var(--blue)}.day-card b{font-size:12px}.day-card small{display:block;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;background:#172b4d;color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);z-index:20;font-size:13px}.modal-back{position:fixed;inset:0;background:#12213b66;display:grid;place-items:center;padding:20px;z-index:15}.modal{background:#fff;border-radius:16px;padding:22px;width:min(520px,100%);box-shadow:0 20px 60px #10234433;max-height:90vh;overflow:auto}.modal h3{margin:0 0 15px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.small-muted{font-size:11px;color:#8a97a8}.attendance{display:flex;gap:5px}.att{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;font-size:11px}.att.active{background:#eaf1ff;border-color:#a9c5ff;color:#2058cf}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top-brand{font-size:17px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2463eb,#58a5ff);display:grid;place-items:center;color:#fff;font-weight:900}.top-right{display:flex;align-items:center;gap:12px}.user-chip{display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:#2459c5;display:grid;place-items:center;font-weight:800}.user-meta{line-height:1.25}.user-meta b{display:block;font-size:12px}.user-meta small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:5px}.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9aa7b8;font-weight:800;padding:12px 12px 6px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#53647c;font-weight:650;text-align:left;background:transparent;width:100%}.nav .ico{width:19px;text-align:center;font-size:16px}.nav:hover{background:#f4f7fc}.nav.active{background:#eaf1ff;color:#2058cf}.nav.ny-nav{background:linear-gradient(90deg,#fef2f2,#fffbeb);color:#b91c1c;border:1px solid #fecaca}.nav.ny-nav.active{background:linear-gradient(90deg,#fee2e2,#fef3c7);color:#991b1b;font-weight:800}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 0;color:#8b98a9;font-size:11px}.main{padding:28px;max-width:1600px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px}.page-head h1{font-size:26px;margin:4px 0 5px;color:var(--navy)}.page-head p{margin:0;color:var(--muted)}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;color:var(--navy);margin:8px 0 1px}.stat small{color:#8a98aa}.stat-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center;color:var(--blue);font-size:17px}.two{grid-template-columns:1.3fr .7fr}.card{padding:18px;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.card-head h3{margin:0;font-size:15px;color:var(--navy)}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar select,.toolbar input{width:auto;min-width:145px;padding:9px 10px;font-size:12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#66758b;font-weight:750;text-align:left;padding:12px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}td{padding:10px 11px;border-bottom:1px solid #edf0f5;background:#fff}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.student-cell{display:flex;align-items:center;gap:9px;min-width:180px}.mini-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#edf3ff;color:#315fba;font-size:10px;font-weight:800}.grade{display:inline-grid;place-items:center;min-width:29px;height:28px;border-radius:8px;font-weight:800;border:1px solid transparent;cursor:pointer}.g5{background:#e5f7ed;color:#14844e}.g4{background:#edf5ff;color:#2865c8}.g3{background:#fff5df;color:#a96d09}.g2{background:#fff0f0;color:#c54242}.g0,.gН,.gЗЧ{background:#f0f2f5;color:#526072}.grade:hover{outline:2px solid #2463eb44}.grade-stack{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:76px}.grade-add{border:1px dashed #b9c9e5;background:#f8faff;color:#3568c7;border-radius:7px;min-width:25px;height:25px;font-weight:800}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#eef3fb;color:#65758a}.pill.green{background:#e8f8ef;color:#17844f}.pill.amber{background:#fff5df;color:#a66a0a}.pill.red{background:#fff0f0;color:#c54444}.list{display:grid;gap:10px}.list-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #eef1f5}.list-row:last-child{border:0}.list-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center}.list-row b{display:block;font-size:12px}.list-row small{color:var(--muted)}.empty{padding:35px 20px;text-align:center;color:#8794a6}.empty b{display:block;color:#52637b;margin-bottom:5px}.notice{padding:12px 14px;background:#eff6ff;border:1px solid #dceaff;color:#526a8e;border-radius:10px;font-size:12px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .field{margin:8px 0}.form-actions{display:flex;gap:8px;margin-top:12px}.day-card{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;margin-bottom:9px;background:#fff}.day-time{font-weight:800;color:var(--blue)}.day-card b{font-size:12px}.day-card small{display:block;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;background:#172b4d;color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);z-index:20;font-size:13px}.modal-back{position:fixed;inset:0;background:#12213b66;display:grid;place-items:center;padding:20px;z-index:15}.modal{background:#fff;border-radius:16px;padding:22px;width:min(520px,100%);box-shadow:0 20px 60px #10234433;max-height:90vh;overflow:auto}.modal h3{margin:0 0 15px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.small-muted{font-size:11px;color:#8a97a8}.attendance{display:flex;gap:5px}.att{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;font-size:11px}.att.active{background:#eaf1ff;border-color:#a9c5ff;color:#2058cf}.actions{display:flex;gap:6px;flex-wrap:wrap}
 .loader-bar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2463eb,#60a5fa,#2463eb);background-size:200% 100%;animation:loadanim 1.1s linear infinite;z-index:30}
 @keyframes loadanim{0%{background-position:0 0}100%{background-position:200% 0}}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side-label,.side-bottom{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
-@media(max-width:600px){.login-wrap{grid-template-columns:1fr}.login-art{display:none}.topbar{padding:0 14px}.user-meta{display:none}.main{padding:14px}.page-head{display:block}.head-actions{margin-top:12px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}}
-</style></head>
- <!-- Новогоднее оформление Школа Онлайн 2027 -->
-<style>
-  .ny-garland {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 14px;
-    z-index: 9998;
-    pointer-events: none;
-    display: flex;
-    justify-content: space-around;
-    overflow: hidden;
-  }
-  .ny-bulb {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-top: 2px;
-    animation: ny-glow 1.6s infinite alternate;
-  }
-  .ny-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0s; }
-  .ny-bulb:nth-child(4n+2) { background: #eab308; box-shadow: 0 0 8px #eab308; animation-delay: 0.4s; }
-  .ny-bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 0.8s; }
-  .ny-bulb:nth-child(4n+4) { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; animation-delay: 1.2s; }
-  @keyframes ny-glow {
-    0% { opacity: 0.35; transform: scale(0.85); }
-    100% { opacity: 1; transform: scale(1.1); }
-  }
-  #ny-snow-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9997;
-  }
-  .ny-toggle-btn {
-    position: fixed;
-    bottom: 14px;
-    right: 14px;
-    z-index: 9999;
-    background: rgba(15, 23, 42, 0.85);
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-family: inherit;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  }
-  .ny-toggle-btn:hover {
-    background: rgba(30, 41, 59, 0.95);
-  }
-</style>
 
+/* Новогодний раздел внутри портала */
+.ny-hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#b91c1c 100%);color:#fff;border-radius:18px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 14px 32px rgba(15,23,42,.18)}
+.ny-hero h2{margin:0 0 6px;font-size:22px}
+.ny-hero p{margin:0 0 16px;color:#e2e8f0;font-size:13px;max-width:600px}
+.ny-countdown{display:flex;gap:10px;flex-wrap:wrap}
+.ny-cd-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;min-width:74px;text-align:center;backdrop-filter:blur(4px)}
+.ny-cd-box strong{display:block;font-size:22px;line-height:1.1;color:#fde047}
+.ny-cd-box span{font-size:11px;color:#e2e8f0}
+.ny-gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.ny-gift-card{background:linear-gradient(180deg,#fffbeb,#fef3c7);border:2px dashed #f59e0b;border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.ny-gift-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 20px rgba(245,158,11,.2)}
+.ny-gift-card.opened{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.ny-gift-emoji{font-size:36px;display:block;margin-bottom:6px}
+.ny-won-banner{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1px solid #34d399;border-radius:14px;padding:16px;margin-top:12px}
+.ny-coupon{display:inline-block;margin-top:8px;padding:5px 12px;background:#065f46;color:#fff;border-radius:8px;font-family:monospace;font-weight:800;font-size:13px;letter-spacing:.5px}
+.ny-badge-row{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);margin-bottom:10px}
+.ny-badge-ico{font-size:26px;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+
+/* Гирлянда и снег */
+.ny-garland{position:fixed;top:0;left:0;width:100%;height:14px;z-index:9998;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden}
+.ny-bulb{width:10px;height:10px;border-radius:50%;margin-top:2px;animation:ny-glow 1.6s infinite alternate}
+.ny-bulb:nth-child(4n+1){background:#ef4444;box-shadow:0 0 8px #ef4444;animation-delay:0s}
+.ny-bulb:nth-child(4n+2){background:#eab308;box-shadow:0 0 8px #eab308;animation-delay:.4s}
+.ny-bulb:nth-child(4n+3){background:#22c55e;box-shadow:0 0 8px #22c55e;animation-delay:.8s}
+.ny-bulb:nth-child(4n+4){background:#3b82f6;box-shadow:0 0 8px #3b82f6;animation-delay:1.2s}
+@keyframes ny-glow{0%{opacity:.35;transform:scale(.85)}100%{opacity:1;transform:scale(1.1)}}
+#ny-snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9997}
+.ny-toggle-btn{position:fixed;bottom:14px;right:14px;z-index:9999;background:rgba(15,23,42,.85);color:#f8fafc;border:1px solid rgba(148,163,184,.35);border-radius:999px;padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side-label,.side-bottom{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.login-wrap{grid-template-columns:1fr}.login-art{display:none}.topbar{padding:0 14px}.user-meta{display:none}.main{padding:14px}.page-head{display:block}.head-actions{margin-top:12px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}.ny-gift-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
 <div class="ny-garland" id="ny-garland"></div>
 <canvas id="ny-snow-canvas"></canvas>
-<button class="ny-toggle-btn" id="ny-toggle" title="Включить или выключить новогодний режим">🎄 С Новым 2027 годом! ❄️</button>
+<button class="ny-toggle-btn" id="ny-toggle" title="Включить или выключить снег">🎄 Снег: Вкл ❄️</button>
 
-<script>
-(function() {
-  const garland = document.getElementById('ny-garland');
-  const count = Math.floor(window.innerWidth / 36);
-  for (let i = 0; i < count; i++) {
-    const b = document.createElement('span');
-    b.className = 'ny-bulb';
-    garland.appendChild(b);
-  }
-
-  const canvas = document.getElementById('ny-snow-canvas');
-  const ctx = canvas.getContext('2d');
-  let w = canvas.width = window.innerWidth;
-  let h = canvas.height = window.innerHeight;
-  let enabled = localStorage.getItem('ny_theme_off') !== '1';
-
-  window.addEventListener('resize', () => {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  });
-
-  const flakes = Array.from({ length: 55 }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    r: Math.random() * 2.8 + 1.2,
-    s: Math.random() * 1.1 + 0.4,
-    d: Math.random() * 0.6 - 0.3
-  }));
-
-  function updateVisibility() {
-    canvas.style.display = enabled ? 'block' : 'none';
-    garland.style.display = enabled ? 'flex' : 'none';
-    document.getElementById('ny-toggle').textContent = enabled ? '🎄 С Новым 2027 годом! ❄️' : '❄️ Включить снег';
-  }
-  updateVisibility();
-
-  document.getElementById('ny-toggle').addEventListener('click', () => {
-    enabled = !enabled;
-    localStorage.setItem('ny_theme_off', enabled ? '0' : '1');
-    updateVisibility();
-  });
-
-  function draw() {
-    if (enabled) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-      ctx.beginPath();
-      for (const f of flakes) {
-        ctx.moveTo(f.x, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        f.y += f.s;
-        f.x += f.d;
-        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-        if (f.x > w) f.x = 0;
-        if (f.x < 0) f.x = w;
-      }
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-</script>
-<!-- Автоматическое обновление интерфейса без ручного сброса кэша -->
-<script>
-(function() {
-  let initialHtml = null;
-
-  async function checkSiteUpdate() {
-    try {
-      const res = await fetch(window.location.pathname + '?nocache=' + Date.now(), {
-        cache: 'no-store'
-      });
-      if (!res.ok) return;
-      const freshHtml = await res.text();
-      if (!freshHtml || freshHtml.length < 200) return;
-
-      if (initialHtml === null) {
-        initialHtml = freshHtml;
-      } else if (freshHtml !== initialHtml) {
-        window.location.replace(window.location.pathname + '?v=' + Date.now());
-      }
-    } catch (e) {}
-  }
-
-  // Проверяем сразу при открытии и затем каждые 60 секунд
-  checkSiteUpdate();
-  setInterval(checkSiteUpdate, 60000);
-})();
-</script>
-  
-<body>
 <div id="loaderBar" class="loader-bar hidden"></div>
 <div id="login" class="login-wrap">
  <section class="login-art"><div class="brand"><span>Ш</span> ШКОЛА ОНЛАЙН</div><div class="art-copy"><h1>Учёба.<br>Общение.<br>Результат.</h1><p>Единое цифровое пространство школы — журнал, расписание, задания и связь всех участников образовательного процесса.</p></div><div class="art-foot">Учебный портал · База данных Google Таблицы</div></section>
@@ -185,23 +66,33 @@
  <div class="layout"><aside class="sidebar" id="sidebar"></aside><main class="main" id="main"></main></div>
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
+
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwlFwQPGE72v-IMYe9_ckPeEwN2JGexdsY1CKvyZyY_YCe-qcCaSe4OPbRuwAEM1Tum/exec';
 
 const $=s=>document.querySelector(s), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, fmt=d=>{if(!d)return '';let x=new Date(d+'T12:00:00');return isNaN(x)?esc(d):x.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})};
 const roles={student:'Ученик',parent:'Родитель',teacher:'Учитель',head:'Завуч',director:'Директор',admin:'Администратор'};
 const navByRole={
- student:[['home','Обзор','⌂'],['diary','Мой дневник','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉']],
- parent:[['home','Обзор семьи','⌂'],['diary','Дневник ребёнка','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉']],
- teacher:[['home','Кабинет учителя','⌂'],['journal','Электронный журнал','▤'],['schedule','Моё расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉']],
- head:[['home','Панель завуча','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉']],
- director:[['home','Панель директора','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉']],
- admin:[['home','Главная','⌂'],['users','Пользователи','♙'],['classes','Классы','▦'],['assignments','Назначение предметов','♧'],['subjects','Предметы','◈'],['rooms','Кабинеты','▣'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉'],['reports','Экспорт и отчёты','⇩'],['data','Импорт и данные','⇧']]
+ student:[['home','Обзор','⌂'],['diary','Мой дневник','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉'],['newyear','Новый год 2027','🎄']],
+ parent:[['home','Обзор семьи','⌂'],['diary','Дневник ребёнка','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉'],['newyear','Новый год 2027','🎄']],
+ teacher:[['home','Кабинет учителя','⌂'],['journal','Электронный журнал','▤'],['schedule','Моё расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉'],['newyear','Новый год 2027','🎄']],
+ head:[['home','Панель завуча','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉'],['newyear','Новый год 2027','🎄']],
+ director:[['home','Панель директора','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉'],['newyear','Новый год 2027','🎄']],
+ admin:[['home','Главная','⌂'],['newyear','Новый год 2027','🎄'],['users','Пользователи','♙'],['classes','Классы','▦'],['assignments','Назначение предметов','♧'],['subjects','Предметы','◈'],['rooms','Кабинеты','▣'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉'],['reports','Экспорт и отчёты','⇩'],['data','Импорт и данные','⇧']]
 };
 
-const blank=()=>({users:[],classes:[],subjects:[],rooms:[],teacherAssignments:[],grades:[],lessons:[],tasks:[],attendance:[],news:[],years:['2026/2027'],activeYear:'2026/2027'});
+const NY_PRIZES = [
+  { title: '⭐ +1 балл к любому ответу', desc: 'Покажи этот купон учителю на уроке для повышения оценки за устный ответ.', code: 'NY2027-PLUS1' },
+  { title: '🛡️ Иммунитет от одного ДЗ', desc: 'Позволяет один раз пропустить домашнее задание без двойки.', code: 'NY2027-NODZ' },
+  { title: '🍬 Сладкий приз от школы', desc: 'Покажи код администрации школы и получи новогодний сладкий подарок!', code: 'NY2027-SWEET' },
+  { title: '👑 Титул «Легенда 2027»', desc: 'Почётное праздничное звание в твоём новогоднем профиле портала!', code: 'NY2027-VIP' },
+  { title: '🎯 Подсказка на проверочной', desc: 'Право на один официальный вопрос учителю во время самостоятельной работы.', code: 'NY2027-HELP' },
+  { title: '🎨 Свободный выбор места на уроке', desc: 'Купон на выбор любой свободной парты на один учебный день.', code: 'NY2027-SEAT' }
+];
+
+const blank=()=>({users:[],classes:[],subjects:[],rooms:[],teacherAssignments:[],grades:[],lessons:[],tasks:[],attendance:[],news:[],gifts:[],years:['2026/2027'],activeYear:'2026/2027'});
 let db=blank(), current=null, token=sessionStorage.getItem('shkola_token')||'', page='home', journalClass='all', journalSubject='all', journalPeriod='week';
-let pendingRequests=0;
+let pendingRequests=0, nyTimerInterval=null;
 
 function setLoading(on){
  pendingRequests=Math.max(0,pendingRequests+(on?1:-1));
@@ -253,6 +144,7 @@ async function loadBootstrap(){
   tasks:data.tasks||[],
   attendance:data.attendance||[],
   news:data.news||[],
+  gifts:data.gifts||[],
   years:data.years||['2026/2027'],
   activeYear:data.activeYear||'2026/2027'
  };
@@ -306,12 +198,127 @@ function logout(){
  checkServerStatus();
 }
 
-function renderNav(){let items=navByRole[current.role]||[];$('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Хранилище: Google Таблица</div>`}
+function renderNav(){
+ let items=navByRole[current.role]||[];
+ $('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${p==='newyear'?'ny-nav':''} ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Хранилище: Google Таблица</div>`;
+}
 function go(p){page=p;renderNav();renderPage()}
 function head(kicker,title,desc,actions=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div><div class="head-actions">${actions}</div></div>`}
 function stat(label,value,note,icon){return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
 function card(title,body,extra=''){return `<section class="card"><div class="card-head"><h3>${title}</h3>${extra}</div>${body}</section>`}
-function renderPage(){let fn={home:homePage,journal:journalPage,diary:diaryPage,schedule:schedulePage,tasks:tasksPage,attendance:attendancePage,news:newsPage,users:usersPage,classes:classesPage,assignments:assignmentsPage,subjects:subjectsPage,rooms:roomsPage,reports:reportsPage,data:dataPage}[page]||homePage;$('#main').innerHTML=fn()}
+
+function renderPage(){
+ if(nyTimerInterval){clearInterval(nyTimerInterval);nyTimerInterval=null;}
+ let fn={home:homePage,newyear:newYearPage,journal:journalPage,diary:diaryPage,schedule:schedulePage,tasks:tasksPage,attendance:attendancePage,news:newsPage,users:usersPage,classes:classesPage,assignments:assignmentsPage,subjects:subjectsPage,rooms:roomsPage,reports:reportsPage,data:dataPage}[page]||homePage;
+ $('#main').innerHTML=fn();
+ if(page==='newyear') startNyCountdown();
+}
+
+/* ==================== НОВОГОДНИЙ РАЗДЕЛ 2027 ==================== */
+function getMyGift(){
+ let serverGift=(db.gifts||[]).find(g=>g.studentId===current.id);
+ if(serverGift) return {title:serverGift.prize, code:serverGift.code, desc:NY_PRIZES.find(p=>p.code===serverGift.code)?.desc || 'Покажи этот праздничный купон в школе!'};
+ try{
+  let local=localStorage.getItem('ny2027_gift_'+current.id);
+  if(local) return JSON.parse(local);
+ }catch(e){}
+ return null;
+}
+
+function newYearPage(){
+ let myGift=getMyGift();
+ let fives=db.grades.filter(g=>(current.role!=='student'||g.studentId===current.id)&&String(g.value)==='5').length;
+ let avg=averageFor(current.role==='student'?current.id:null);
+ let rankTitle = fives>=15 ? '👑 Магистр Снежной Королевы' : fives>=5 ? '⛄ Снеговик-отличник' : '❄️ Новогодний исследователь';
+ let rankDesc = fives>=15 ? 'Вы собрали 15+ пятёрок! Настоящий герой зимней четверти.' : fives>=5 ? 'Отличный темп! До высшего титула «Магистр» осталось собрать '+(15-fives)+' пятёрок.' : 'Получайте пятёрки в электронном журнале, чтобы открывать праздничные звания!';
+
+ let wishes=db.news.filter(n=>String(n.title).startsWith('🎄') || String(n.body).includes('#новыйгод')).slice().sort((a,b)=>b.created.localeCompare(a.created));
+
+ let giftBoxHtml = myGift
+  ? `<div class="ny-won-banner">
+      <div style="font-size:12px;font-weight:800;color:#059669;text-transform:uppercase">🎉 Ваш новогодний подарок уже получен!</div>
+      <h3 style="margin:6px 0;font-size:18px;color:#064e3b">${esc(myGift.title)}</h3>
+      <p style="margin:0;color:#047857;font-size:13px">${esc(myGift.desc)}</p>
+      <div class="ny-coupon">КУПОН: ${esc(myGift.code)}</div>
+     </div>`
+  : `<div class="notice" style="background:#fffbeb;border-color:#fde68a;color:#92400e">Выберите одну из 6 подарочных коробок под ёлкой — ваш бонус сохранится в базе школы!</div>
+     <div class="ny-gift-grid">${[1,2,3,4,5,6].map(i=>`<div class="ny-gift-card" onclick="openNyGift(${i})"><span class="ny-gift-emoji">🎁</span><b>Коробка №${i}</b><small class="small-muted" style="display:block">Нажмите, чтобы открыть</small></div>`).join('')}</div>`;
+
+ let adminGiftsTable = '';
+ if(current.role==='admin'){
+  let gRows=(db.gifts||[]).map(g=>`<tr><td><b>${esc(g.studentName)}</b></td><td>${esc(g.prize)}</td><td><span class="pill green">${esc(g.code)}</span></td><td>${fmt(String(g.created).slice(0,10))}</td></tr>`).join('');
+  adminGiftsTable = card('Выданные новогодние подарки (для администратора)', `<div class="table-wrap"><table><thead><tr><th>Пользователь</th><th>Приз</th><th>Купон-код</th><th>Дата</th></tr></thead><tbody>${gRows||'<tr><td colspan="4"><div class="empty">Пока никто не открыл коробку с подарком.</div></td></tr>'}</tbody></table></div>`, `<span class="pill amber">${(db.gifts||[]).length} выдано</span>`);
+ }
+
+ let hero = `<div class="ny-hero">
+  <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#fde047;text-transform:uppercase;margin-bottom:6px">✨ Праздничный раздел портала</div>
+  <h2>🎄 С наступающим Новым 2027 годом, ${esc(current.name.split(' ')[0])}!</h2>
+  <p>Забирайте персональные школьные подарки под ёлкой, следите за своим зимним рейтингом пятёрок и оставляйте пожелания на общей стене школы.</p>
+  <div class="ny-countdown" id="nyCountdown">
+   <div class="ny-cd-box"><strong id="cdDays">—</strong><span>дней</span></div>
+   <div class="ny-cd-box"><strong id="cdHours">—</strong><span>часов</span></div>
+   <div class="ny-cd-box"><strong id="cdMins">—</strong><span>минут</span></div>
+   <div class="ny-cd-box"><strong id="cdSecs">—</strong><span>секунд</span></div>
+  </div>
+ </div>`;
+
+ let leftCol = card('🎁 Новогодняя ёлка подарков', giftBoxHtml) + adminGiftsTable;
+
+ let rightCol = card('🏆 Зимний челлендж и достижения', `
+   <div class="ny-badge-row"><div class="ny-badge-ico">⭐</div><div><b>Пятёрок в журнале: ${fives}</b><small class="muted">${rankTitle} — ${rankDesc}</small></div></div>
+   <div class="ny-badge-row"><div class="ny-badge-ico">📊</div><div><b>Текущий средний балл: ${avg?avg.toFixed(2):'—'}</b><small class="muted">${avg>=4.5?'Отличный результат к концу года!':'Продолжайте в том же духе!'}</small></div></div>
+ `) + card('✉️ Новогодняя стена пожеланий', `
+   <div class="field" style="margin-top:0"><textarea id="nyWishText" rows="2" placeholder="Напишите поздравление для одноклассников и учителей..."></textarea></div>
+   <button class="btn small" onclick="sendNyWish()">🎄 Отправить на стену</button>
+   <div class="list" style="margin-top:14px">${wishes.length?wishes.slice(0,6).map(w=>`<div class="list-row"><div class="list-icon" style="background:#fef2f2">🎅</div><div><b>${esc(w.title.replace(/^🎄\s*/,''))}</b><small>${esc(w.body)} · ${fmt(w.created)}</small></div></div>`).join(''):'<div class="small-muted" style="padding:10px 0">Пока нет пожеланий. Будьте первым!</div>'}</div>
+ `);
+
+ return head('Праздничное пространство','Новый год 2027','Подарки, зимний рейтинг успеваемости и поздравления всей школы.') + hero + `<div class="grid two"><div>${leftCol}</div><div>${rightCol}</div></div>`;
+}
+
+async function openNyGift(boxNum){
+ if(getMyGift()) return toast('Вы уже открыли свой новогодний подарок!');
+ let prize = NY_PRIZES[Math.floor(Math.random()*NY_PRIZES.length)];
+ localStorage.setItem('ny2027_gift_'+current.id, JSON.stringify(prize));
+ try{
+  await api('claimGift', {prize: prize.title, code: prize.code});
+  await syncAndRender('🎉 Поздравляем! Вы открыли коробку №'+boxNum);
+ }catch(e){
+  renderPage();
+  toast('🎉 Вы выиграли: '+prize.title);
+ }
+}
+
+async function sendNyWish(){
+ let txt = $('#nyWishText')?.value.trim();
+ if(!txt) return toast('Введите текст поздравления');
+ try{
+  await api('saveNews', {title: '🎄 Поздравление от ' + current.name, body: txt + ' #новыйгод', created: today()});
+  await syncAndRender('Пожелание опубликовано на стене!');
+ }catch(e){
+  toast(e.message);
+ }
+}
+
+function startNyCountdown(){
+ function tick(){
+  let now = new Date();
+  let nextYear = now.getFullYear() + 1;
+  let target = new Date(nextYear, 0, 1, 0, 0, 0);
+  let diff = Math.max(0, target - now);
+  let d = Math.floor(diff / 86400000);
+  let h = Math.floor((diff % 86400000) / 3600000);
+  let m = Math.floor((diff % 3600000) / 60000);
+  let s = Math.floor((diff % 60000) / 1000);
+  if($('#cdDays')) $('#cdDays').textContent = String(d).padStart(2,'0');
+  if($('#cdHours')) $('#cdHours').textContent = String(h).padStart(2,'0');
+  if($('#cdMins')) $('#cdMins').textContent = String(m).padStart(2,'0');
+  if($('#cdSecs')) $('#cdSecs').textContent = String(s).padStart(2,'0');
+ }
+ tick();
+ nyTimerInterval = setInterval(tick, 1000);
+}
+/* ================================================================ */
 
 function homePage(){
  let r=current.role, todayLessons=db.lessons.filter(l=>l.date===today()), avg=averageFor(r==='student'?current.id:null);
@@ -322,7 +329,7 @@ function homePage(){
  <div class="grid two">${card(r==='student'?'Ближайшие уроки':'Занятия сегодня',todayLessons.length?todayLessons.slice(0,5).map(l=>`<div class="list-row"><div class="list-icon">▦</div><div><b>${esc(subjectName(l.subjectId))} · ${esc(className(l.classId))}</b><small>${esc(l.time||'Время не указано')} · ${esc(l.room||'Кабинет не указан')}</small></div></div>`).join(''):'<div class="empty"><b>На сегодня уроки не добавлены</b>Расписание появится здесь после настройки.</div>')}
  ${card('Объявления',announcements.length?announcements.map(n=>`<div class="list-row"><div class="list-icon">◉</div><div><b>${esc(n.title)}</b><small>${esc(n.body).slice(0,100)} · ${fmt(n.created)}</small></div></div>`).join(''):'<div class="empty"><b>Пока нет объявлений</b>Новые сообщения школы будут здесь.</div>')}</div>
  <div class="grid two">${card('Домашние задания',tasks.length?tasks.map(t=>`<div class="list-row"><div class="list-icon">✎</div><div><b>${esc(t.title)}</b><small>${esc(subjectName(t.subjectId))} · срок: ${fmt(t.due)||'не указан'}</small></div></div>`).join(''):'<div class="empty">Задания пока не опубликованы.</div>')}
- ${card('Быстрые действия',`<div class="list">${['student','parent'].includes(r)?'<button class="nav" onclick="go(\'diary\')">▤ Открыть дневник</button>':'<button class="nav" onclick="go(\'journal\')">▤ Открыть электронный журнал</button>'}<button class="nav" onclick="go('schedule')">▦ Посмотреть расписание</button><button class="nav" onclick="go('tasks')">✎ Перейти к заданиям</button>${r==='admin'?'<button class="nav" onclick="go(\'users\')">♙ Управление аккаунтами</button>':''}</div>`)}</div>`;
+ ${card('Быстрые действия',`<div class="list"><button class="nav ny-nav" onclick="go('newyear')">🎄 Открыть Новый год 2027 и забрать подарок</button>${['student','parent'].includes(r)?'<button class="nav" onclick="go(\'diary\')">▤ Открыть дневник</button>':'<button class="nav" onclick="go(\'journal\')">▤ Открыть электронный журнал</button>'}<button class="nav" onclick="go('schedule')">▦ Посмотреть расписание</button><button class="nav" onclick="go('tasks')">✎ Перейти к заданиям</button>${r==='admin'?'<button class="nav" onclick="go(\'users\')">♙ Управление аккаунтами</button>':''}</div>`)}</div>`;
  return head('Главная','Здравствуйте, '+esc(current.name.split(' ')[0])+'!',desc)+content;
 }
 
@@ -590,6 +597,67 @@ $('#loginForm').addEventListener('submit',async e=>{
   btn.disabled=false;
  }
 });
+
+// Гирлянда, снег и автообновление кэша
+(function(){
+ const garland=document.getElementById('ny-garland');
+ const count=Math.floor(window.innerWidth/36);
+ for(let i=0;i<count;i++){const b=document.createElement('span');b.className='ny-bulb';garland.appendChild(b);}
+
+ const canvas=document.getElementById('ny-snow-canvas');
+ const ctx=canvas.getContext('2d');
+ let w=canvas.width=window.innerWidth, h=canvas.height=window.innerHeight;
+ let enabled=localStorage.getItem('ny_theme_off')!=='1';
+
+ window.addEventListener('resize',()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;});
+ const flakes=Array.from({length:55},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.8+1.2,s:Math.random()*1.1+.4,d:Math.random()*.6-.3}));
+
+ function updateVisibility(){
+  canvas.style.display=enabled?'block':'none';
+  garland.style.display=enabled?'flex':'none';
+  document.getElementById('ny-toggle').textContent=enabled?'🎄 Снег: Вкл ❄️':'❄️ Включить снег';
+ }
+ updateVisibility();
+
+ document.getElementById('ny-toggle').addEventListener('click',()=>{
+  enabled=!enabled;
+  localStorage.setItem('ny_theme_off',enabled?'0':'1');
+  updateVisibility();
+ });
+
+ function draw(){
+  if(enabled){
+   ctx.clearRect(0,0,w,h);
+   ctx.fillStyle='rgba(255,255,255,.82)';
+   ctx.beginPath();
+   for(const f of flakes){
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    f.y+=f.s;f.x+=f.d;
+    if(f.y>h){f.y=-5;f.x=Math.random()*w;}
+    if(f.x>w)f.x=0;
+    if(f.x<0)f.x=w;
+   }
+   ctx.fill();
+  }
+  requestAnimationFrame(draw);
+ }
+ draw();
+
+ let initialHtml=null;
+ async function checkSiteUpdate(){
+  try{
+   const res=await fetch(window.location.pathname+'?nocache='+Date.now(),{cache:'no-store'});
+   if(!res.ok)return;
+   const freshHtml=await res.text();
+   if(!freshHtml||freshHtml.length<200)return;
+   if(initialHtml===null)initialHtml=freshHtml;
+   else if(freshHtml!==initialHtml)window.location.replace(window.location.pathname+'?v='+Date.now());
+  }catch(e){}
+ }
+ checkSiteUpdate();
+ setInterval(checkSiteUpdate,60000);
+})();
 
 (async function init(){
  if(token){
