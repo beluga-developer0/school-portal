@@ -7,11 +7,12 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "label": "main",
         "title": "Школа Онлайн",
-        "url": "https://mint-steel-u0pe7.ship.place"
+        "url": "https://mint-steel-u0pe7.ship.place/"
       }
     ],
     "security": {
