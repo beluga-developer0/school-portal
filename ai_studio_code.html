@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школа Онлайн — учебный портал</title>
+<style>
+:root{--blue:#2463eb;--navy:#172b4d;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--bg:#f4f7fb;--white:#fff;--cyan:#eaf3ff;--green:#16a36a;--red:#e05252;--amber:#d28a16;--shadow:0 10px 28px rgba(27,53,92,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.login-art{background:linear-gradient(145deg,#173b8f,#2463eb 60%,#53a7ff);color:#fff;padding:7vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.login-art:after,.login-art:before{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:520px;height:520px;right:-170px;bottom:-180px}.login-art:before{width:360px;height:360px;right:80px;bottom:-220px}.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{display:inline-grid;place-items:center;background:#fff;color:var(--blue);width:34px;height:34px;border-radius:11px;margin-right:10px}.art-copy{max-width:510px;position:relative;z-index:1}.art-copy h1{font-size:clamp(34px,4vw,58px);line-height:1.05;margin:0 0 18px}.art-copy p{font-size:17px;color:#e3edff;max-width:440px}.art-foot{color:#d5e4ff;font-size:12px}.login-panel{display:grid;place-items:center;padding:32px}.login-box{width:min(410px,100%)}.login-box h2{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:650;font-size:13px}.field input,.field select,.field textarea,.toolbar select,.toolbar input{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb18}.btn{border-radius:10px;padding:10px 15px;font-weight:700;background:var(--blue);color:#fff;box-shadow:0 5px 12px #2463eb20}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#edf3ff;color:#2459c5;box-shadow:none}.btn.ghost{background:#fff;color:#42526b;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0f0;color:#c33;box-shadow:none}.btn.small{padding:7px 10px;font-size:12px}.demo-note{background:#f3f7ff;border:1px solid #dce8ff;color:#536783;border-radius:12px;padding:12px;margin-top:18px;font-size:12px}
+.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top-brand{font-size:17px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2463eb,#58a5ff);display:grid;place-items:center;color:#fff;font-weight:900}.top-right{display:flex;align-items:center;gap:12px}.user-chip{display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:#2459c5;display:grid;place-items:center;font-weight:800}.user-meta{line-height:1.25}.user-meta b{display:block;font-size:12px}.user-meta small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:5px}.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9aa7b8;font-weight:800;padding:12px 12px 6px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#53647c;font-weight:650;text-align:left;background:transparent;width:100%}.nav .ico{width:19px;text-align:center;font-size:16px}.nav:hover{background:#f4f7fc}.nav.active{background:#eaf1ff;color:#2058cf}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 0;color:#8b98a9;font-size:11px}.main{padding:28px;max-width:1600px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px}.page-head h1{font-size:26px;margin:4px 0 5px;color:var(--navy)}.page-head p{margin:0;color:var(--muted)}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;color:var(--navy);margin:8px 0 1px}.stat small{color:#8a98aa}.stat-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center;color:var(--blue);font-size:17px}.two{grid-template-columns:1.3fr .7fr}.card{padding:18px;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.card-head h3{margin:0;font-size:15px;color:var(--navy)}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar select,.toolbar input{width:auto;min-width:145px;padding:9px 10px;font-size:12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#66758b;font-weight:750;text-align:left;padding:12px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}td{padding:10px 11px;border-bottom:1px solid #edf0f5;background:#fff}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfcff}.student-cell{display:flex;align-items:center;gap:9px;min-width:180px}.mini-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#edf3ff;color:#315fba;font-size:10px;font-weight:800}.grade{display:inline-grid;place-items:center;min-width:29px;height:28px;border-radius:8px;font-weight:800;border:1px solid transparent;cursor:pointer}.g5{background:#e5f7ed;color:#14844e}.g4{background:#edf5ff;color:#2865c8}.g3{background:#fff5df;color:#a96d09}.g2{background:#fff0f0;color:#c54242}.g0,.gН,.gЗЧ{background:#f0f2f5;color:#526072}.grade:hover{outline:2px solid #2463eb44}.grade-stack{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:76px}.grade-add{border:1px dashed #b9c9e5;background:#f8faff;color:#3568c7;border-radius:7px;min-width:25px;height:25px;font-weight:800}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#eef3fb;color:#65758a}.pill.green{background:#e8f8ef;color:#17844f}.pill.amber{background:#fff5df;color:#a66a0a}.pill.red{background:#fff0f0;color:#c54444}.list{display:grid;gap:10px}.list-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #eef1f5}.list-row:last-child{border:0}.list-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:grid;place-items:center}.list-row b{display:block;font-size:12px}.list-row small{color:var(--muted)}.empty{padding:35px 20px;text-align:center;color:#8794a6}.empty b{display:block;color:#52637b;margin-bottom:5px}.notice{padding:12px 14px;background:#eff6ff;border:1px solid #dceaff;color:#526a8e;border-radius:10px;font-size:12px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .field{margin:8px 0}.form-actions{display:flex;gap:8px;margin-top:12px}.day-card{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;margin-bottom:9px;background:#fff}.day-time{font-weight:800;color:var(--blue)}.day-card b{font-size:12px}.day-card small{display:block;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;background:#172b4d;color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);z-index:20;font-size:13px}.modal-back{position:fixed;inset:0;background:#12213b66;display:grid;place-items:center;padding:20px;z-index:15}.modal{background:#fff;border-radius:16px;padding:22px;width:min(520px,100%);box-shadow:0 20px 60px #10234433;max-height:90vh;overflow:auto}.modal h3{margin:0 0 15px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.small-muted{font-size:11px;color:#8a97a8}.attendance{display:flex;gap:5px}.att{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;font-size:11px}.att.active{background:#eaf1ff;border-color:#a9c5ff;color:#2058cf}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.loader-bar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2463eb,#60a5fa,#2463eb);background-size:200% 100%;animation:loadanim 1.1s linear infinite;z-index:30}
+@keyframes loadanim{0%{background-position:0 0}100%{background-position:200% 0}}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side-label,.side-bottom{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.login-wrap{grid-template-columns:1fr}.login-art{display:none}.topbar{padding:0 14px}.user-meta{display:none}.main{padding:14px}.page-head{display:block}.head-actions{margin-top:12px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="loaderBar" class="loader-bar hidden"></div>
+<div id="login" class="login-wrap">
+ <section class="login-art"><div class="brand"><span>Ш</span> ШКОЛА ОНЛАЙН</div><div class="art-copy"><h1>Учёба.<br>Общение.<br>Результат.</h1><p>Единое цифровое пространство школы — журнал, расписание, задания и связь всех участников образовательного процесса.</p></div><div class="art-foot">Учебный портал · База данных Google Таблицы</div></section>
+ <section class="login-panel"><div class="login-box"><div class="brand" style="color:#172b4d;margin-bottom:28px"><span style="background:#2463eb;color:#fff">Ш</span> ШКОЛА ОНЛАЙН</div><h2>Добро пожаловать</h2><p class="sub">Войдите в личный кабинет школы</p>
+ <form id="loginForm">
+  <div class="field"><label>Логин</label><input id="loginName" autocomplete="username" required placeholder="Введите логин"></div>
+  <div class="field"><label>Пароль</label><input id="loginPass" type="password" autocomplete="current-password" required placeholder="Введите пароль"></div>
+  <button id="loginBtn" class="btn" style="width:100%;margin-top:8px">Войти в систему →</button>
+ </form>
+ <div id="firstAdmin" class="demo-note hidden">Первый запуск: в таблице пока нет пользователей. Введите желаемый логин и пароль — система автоматически создаст первого администратора.</div>
+ <div class="demo-note">Все данные хранятся на сервере школы в Google Таблице. Логин и пароль вы можете получить у администратора.</div>
+ </div></section>
+</div>
+<div id="app" class="app hidden">
+ <header class="topbar"><div class="top-brand"><div class="logo">Ш</div> Школа Онлайн <span class="pill" style="margin-left:3px">ПОРТАЛ</span></div><div class="top-right"><span class="small-muted" id="todayLabel"></span><button class="btn secondary small" onclick="syncAndRender('Данные обновлены')">↻ Обновить</button><div class="user-chip"><div class="avatar" id="userAvatar">У</div><div class="user-meta"><b id="userName">Пользователь</b><small id="userRole">Роль</small></div></div><button class="btn ghost small" onclick="logout()">Выйти</button></div></header>
+ <div class="layout"><aside class="sidebar" id="sidebar"></aside><main class="main" id="main"></main></div>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbwlFwQPGE72v-IMYe9_ckPeEwN2JGexdsY1CKvyZyY_YCe-qcCaSe4OPbRuwAEM1Tum/exec';
+
+const $=s=>document.querySelector(s), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, fmt=d=>{if(!d)return '';let x=new Date(d+'T12:00:00');return isNaN(x)?esc(d):x.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})};
+const roles={student:'Ученик',parent:'Родитель',teacher:'Учитель',head:'Завуч',director:'Директор',admin:'Администратор'};
+const navByRole={
+ student:[['home','Обзор','⌂'],['diary','Мой дневник','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉']],
+ parent:[['home','Обзор семьи','⌂'],['diary','Дневник ребёнка','▤'],['schedule','Расписание','▦'],['tasks','Домашние задания','✎'],['news','Объявления','◉']],
+ teacher:[['home','Кабинет учителя','⌂'],['journal','Электронный журнал','▤'],['schedule','Моё расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉']],
+ head:[['home','Панель завуча','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉']],
+ director:[['home','Панель директора','⌂'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['attendance','Посещаемость','✓'],['reports','Аналитика','▥'],['news','Объявления','◉']],
+ admin:[['home','Главная','⌂'],['users','Пользователи','♙'],['classes','Классы','▦'],['assignments','Назначение предметов','♧'],['subjects','Предметы','◈'],['rooms','Кабинеты','▣'],['journal','Электронный журнал','▤'],['schedule','Расписание','▦'],['tasks','Задания','✎'],['attendance','Посещаемость','✓'],['news','Объявления','◉'],['reports','Экспорт и отчёты','⇩'],['data','Импорт и данные','⇧']]
+};
+
+const blank=()=>({users:[],classes:[],subjects:[],rooms:[],teacherAssignments:[],grades:[],lessons:[],tasks:[],attendance:[],news:[],years:['2026/2027'],activeYear:'2026/2027'});
+let db=blank(), current=null, token=sessionStorage.getItem('shkola_token')||'', page='home', journalClass='all', journalSubject='all', journalPeriod='week';
+let pendingRequests=0;
+
+function setLoading(on){
+ pendingRequests=Math.max(0,pendingRequests+(on?1:-1));
+ $('#loaderBar').classList.toggle('hidden',pendingRequests===0);
+}
+
+async function api(action, payload={}){
+ setLoading(true);
+ try{
+  const res=await fetch(API_URL,{
+   method:'POST',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({action, token, ...payload})
+  });
+  const text=await res.text();
+  let data;
+  try{data=JSON.parse(text)}catch(e){throw Error('Ошибка ответа сервера. Проверьте, что в Apps Script доступ выставлен на «Все».')}
+  if(!data.ok){
+   if(data.error && data.error.includes('Сессия недействительна') && current){
+    logout();
+   }
+   throw Error(data.error || 'Ошибка сервера');
+  }
+  return data;
+ }finally{
+  setLoading(false);
+ }
+}
+
+async function checkServerStatus(){
+ try{
+  const res=await api('status');
+  $('#firstAdmin').classList.toggle('hidden',!!res.hasUsers);
+ }catch(e){
+  toast(e.message);
+ }
+}
+
+async function loadBootstrap(){
+ const data=await api('bootstrap');
+ db={
+  users:data.users||[],
+  classes:data.classes||[],
+  subjects:data.subjects||[],
+  rooms:data.rooms||[],
+  teacherAssignments:data.teacherAssignments||[],
+  grades:data.grades||[],
+  lessons:data.lessons||[],
+  tasks:data.tasks||[],
+  attendance:data.attendance||[],
+  news:data.news||[],
+  years:data.years||['2026/2027'],
+  activeYear:data.activeYear||'2026/2027'
+ };
+ current=data.currentUser;
+}
+
+async function syncAndRender(toastMsg=''){
+ try{
+  await loadBootstrap();
+  renderPage();
+  if(toastMsg) toast(toastMsg);
+ }catch(e){
+  toast(e.message);
+ }
+}
+
+function toast(s){$('#toastRoot').innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>$('#toastRoot').innerHTML='',2800)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(s){return String(s||'?').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+function users(role){return db.users.filter(u=>!role||u.role===role)}
+function students(){return users('student')}
+function className(id){return db.classes.find(c=>c.id===id)?.name||'—'}
+function subjectName(id){return db.subjects.find(s=>s.id===id)?.name||'Предмет'}
+function byId(id){return db.users.find(u=>u.id===id)}
+function teacherAssignments(tid){return (db.teacherAssignments||[]).filter(a=>a.teacherId===tid)}
+function assignmentExists(tid,cid,sid){return (db.teacherAssignments||[]).some(a=>a.teacherId===tid&&a.classId===cid&&a.subjectId===sid)}
+function teacherCanTeach(tid,cid,sid){return assignmentExists(tid,cid,sid)}
+function teacherClassIds(){return [...new Set(teacherAssignments(current.id).map(a=>a.classId))]}
+function teacherSubjectIds(){return [...new Set(teacherAssignments(current.id).map(a=>a.subjectId))]}
+function id(){return Math.random().toString(36).slice(2,10)}
+
+function enterApp(){
+ $('#login').classList.add('hidden');
+ $('#app').classList.remove('hidden');
+ $('#userName').textContent=current.name;
+ $('#userRole').textContent=roles[current.role];
+ $('#userAvatar').textContent=initials(current.name);
+ $('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+ renderNav();
+ go('home');
+}
+
+function logout(){
+ current=null;
+ token='';
+ db=blank();
+ sessionStorage.removeItem('shkola_token');
+ $('#app').classList.add('hidden');
+ $('#login').classList.remove('hidden');
+ $('#loginPass').value='';
+ checkServerStatus();
+}
+
+function renderNav(){let items=navByRole[current.role]||[];$('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Хранилище: Google Таблица</div>`}
+function go(p){page=p;renderNav();renderPage()}
+function head(kicker,title,desc,actions=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div><div class="head-actions">${actions}</div></div>`}
+function stat(label,value,note,icon){return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
+function card(title,body,extra=''){return `<section class="card"><div class="card-head"><h3>${title}</h3>${extra}</div>${body}</section>`}
+function renderPage(){let fn={home:homePage,journal:journalPage,diary:diaryPage,schedule:schedulePage,tasks:tasksPage,attendance:attendancePage,news:newsPage,users:usersPage,classes:classesPage,assignments:assignmentsPage,subjects:subjectsPage,rooms:roomsPage,reports:reportsPage,data:dataPage}[page]||homePage;$('#main').innerHTML=fn()}
+
+function homePage(){
+ let r=current.role, todayLessons=db.lessons.filter(l=>l.date===today()), avg=averageFor(r==='student'?current.id:null);
+ let desc=({student:'Всё важное для учёбы — в одном месте.',parent:'Успеваемость, расписание и задания ребёнка.',teacher:'Журнал, уроки и задания на текущую неделю.',head:'Оперативная картина учебного процесса.',director:'Ключевые показатели школы и управление.',admin:'Настройка структуры и пользователей портала.'})[r];
+ let announcements=db.news.slice().sort((a,b)=>b.created.localeCompare(a.created)).slice(0,4);
+ let tasks=db.tasks.slice().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).slice(0,4);
+ let content=`<div class="grid stats">${stat('Учащихся',students().length,'в базе портала','♙')}${stat('Классов',db.classes.length,'создано администратором','▦')}${stat('Записей в журнале',db.grades.length,'оценки и отметки','▤')}${stat(r==='student'?'Мой средний балл':'Средний балл',r==='student'?avg.toFixed(2):overallAvg().toFixed(2),'по внесённым оценкам','★')}</div>
+ <div class="grid two">${card(r==='student'?'Ближайшие уроки':'Занятия сегодня',todayLessons.length?todayLessons.slice(0,5).map(l=>`<div class="list-row"><div class="list-icon">▦</div><div><b>${esc(subjectName(l.subjectId))} · ${esc(className(l.classId))}</b><small>${esc(l.time||'Время не указано')} · ${esc(l.room||'Кабинет не указан')}</small></div></div>`).join(''):'<div class="empty"><b>На сегодня уроки не добавлены</b>Расписание появится здесь после настройки.</div>')}
+ ${card('Объявления',announcements.length?announcements.map(n=>`<div class="list-row"><div class="list-icon">◉</div><div><b>${esc(n.title)}</b><small>${esc(n.body).slice(0,100)} · ${fmt(n.created)}</small></div></div>`).join(''):'<div class="empty"><b>Пока нет объявлений</b>Новые сообщения школы будут здесь.</div>')}</div>
+ <div class="grid two">${card('Домашние задания',tasks.length?tasks.map(t=>`<div class="list-row"><div class="list-icon">✎</div><div><b>${esc(t.title)}</b><small>${esc(subjectName(t.subjectId))} · срок: ${fmt(t.due)||'не указан'}</small></div></div>`).join(''):'<div class="empty">Задания пока не опубликованы.</div>')}
+ ${card('Быстрые действия',`<div class="list">${['student','parent'].includes(r)?'<button class="nav" onclick="go(\'diary\')">▤ Открыть дневник</button>':'<button class="nav" onclick="go(\'journal\')">▤ Открыть электронный журнал</button>'}<button class="nav" onclick="go('schedule')">▦ Посмотреть расписание</button><button class="nav" onclick="go('tasks')">✎ Перейти к заданиям</button>${r==='admin'?'<button class="nav" onclick="go(\'users\')">♙ Управление аккаунтами</button>':''}</div>`)}</div>`;
+ return head('Главная','Здравствуйте, '+esc(current.name.split(' ')[0])+'!',desc)+content;
+}
+
+function averageFor(studentId){let a=db.grades.filter(g=>(!studentId||g.studentId===studentId)&&Number(g.value)>=2&&Number(g.value)<=5).map(g=>+g.value);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+function overallAvg(){return averageFor(null)}
+
+function journalDates(){
+ let dates=[...new Set([...db.grades.map(g=>g.date),...db.lessons.map(l=>l.date)].filter(Boolean))].sort();
+ if(!dates.length){for(let i=4;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);dates.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}}
+ let limit=journalPeriod==='all'?60:journalPeriod==='month'?30:7;
+ return dates.slice(-limit);
+}
+
+function journalPage(){
+ let allowed=current.role==='teacher'?teacherAssignments(current.id):null;
+ let classIds=allowed?[...new Set(allowed.map(a=>a.classId))]:db.classes.map(c=>c.id);
+ let subjectIds=allowed?[...new Set(allowed.map(a=>a.subjectId))]:db.subjects.map(s=>s.id);
+ let studs=students().filter(s=>classIds.includes(s.classId)&&(journalClass==='all'||s.classId===journalClass)), dates=journalDates();
+ let subs=db.subjects.filter(s=>subjectIds.includes(s.id)&&(journalSubject==='all'||s.id===journalSubject));
+ let rows=studs.map(s=>{let cells=dates.map(d=>{
+  let gs=db.grades.filter(g=>g.studentId===s.id&&g.date===d&&subs.some(x=>x.id===g.subjectId)).sort((a,b)=>String(a.subjectId).localeCompare(String(b.subjectId)));
+  let marks=gs.map(g=>`<button class="grade g${esc(g.value)}" title="${esc(subjectName(g.subjectId))}${g.kind?' · '+esc(g.kind):''}: ${esc(g.comment||'')}" onclick="editGrade('${g.id}')">${esc(g.value)}</button>`).join('');
+  return `<td><div class="grade-stack">${marks}<button class="grade-add" title="Добавить ещё одну оценку за этот день" onclick="newGrade('${s.id}','${d}')">+</button></div></td>`;
+ }).join('');return `<tr><td><div class="student-cell"><span class="mini-avatar">${initials(s.name)}</span><span><b>${esc(s.name)}</b><small class="small-muted" style="display:block">${esc(className(s.classId))}</small></span></div></td>${cells}<td><b>${averageFor(s.id)?averageFor(s.id).toFixed(2):'—'}</b></td></tr>`}).join('');
+ let canEdit=['teacher','head','director','admin'].includes(current.role);if(current.role==='teacher'&&!allowed.length)canEdit=false;
+ let toolbar=`<div class="toolbar"><select onchange="journalClass=this.value;renderPage()"><option value="all">Все классы</option>${db.classes.filter(c=>classIds.includes(c.id)).map(c=>`<option value="${c.id}" ${journalClass===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><select onchange="journalSubject=this.value;renderPage()"><option value="all">Все предметы</option>${db.subjects.filter(s=>subjectIds.includes(s.id)).map(s=>`<option value="${s.id}" ${journalSubject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select onchange="journalPeriod=this.value;renderPage()"><option value="week" ${journalPeriod==='week'?'selected':''}>Последние 7 дат</option><option value="month" ${journalPeriod==='month'?'selected':''}>Последние 30 дат</option><option value="all" ${journalPeriod==='all'?'selected':''}>Все даты (до 60)</option></select><span class="small-muted">${studs.length} учеников · ${dates.length} дат</span></div>`;
+ let table=`<div class="table-wrap"><table><thead><tr><th style="min-width:210px">Ученик</th>${dates.map(d=>`<th>${fmt(d)}</th>`).join('')}<th>Средний</th></tr></thead><tbody>${rows||`<tr><td colspan="${dates.length+2}"><div class="empty"><b>Нет учеников для отображения</b>Добавьте учеников и классы в разделе управления.</div></td></tr>`}</tbody></table></div>`;
+ return head('Образовательный процесс','Электронный журнал','Несколько оценок за один день, даты уроков и средний балл.',canEdit?`<button class="btn" onclick="newGrade()">＋ Добавить оценку</button><button class="btn secondary" onclick="exportGrades()">Экспорт CSV</button>`:`<button class="btn secondary" onclick="exportGrades()">Экспорт CSV</button>`)+card('Журнал успеваемости',toolbar+table,`<span class="pill green">${db.grades.length} оценок</span>`)+`<div class="small-muted">В одной ячейке может быть несколько оценок за день. Нажмите на оценку, чтобы изменить её, или на «+», чтобы добавить ещё одну.</div>`;
+}
+
+function newGrade(studentId='',date=''){if(!['teacher','head','director','admin'].includes(current.role))return toast('Нет прав на изменение журнала');gradeModal({studentId,date})}
+function editGrade(gid){let g=db.grades.find(x=>x.id===gid);if(!g)return;gradeModal(g)}
+function gradeModal(g={}){let editing=!!g.id;$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${editing?'Изменить оценку':'Новая запись в журнал'}</h3><div class="form-grid"><div class="field"><label>Ученик</label><select id="gStudent">${students().filter(s=>current.role!=='teacher'||teacherClassIds().includes(s.classId)).map(s=>`<option value="${s.id}" ${g.studentId===s.id?'selected':''}>${esc(s.name)} · ${esc(className(s.classId))}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select id="gSubject">${db.subjects.filter(s=>current.role!=='teacher'||teacherSubjectIds().includes(s.id)).map(s=>`<option value="${s.id}" ${g.subjectId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Дата</label><input id="gDate" type="date" value="${g.date||today()}"></div><div class="field"><label>Оценка</label><select id="gValue">${[5,4,3,2,'Н','ЗЧ'].map(v=>`<option ${String(g.value)===String(v)?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>Вид работы</label><select id="gKind">${['Устный ответ','Самостоятельная','Контрольная','Домашняя работа','Практическая','Тест','Другое'].map(v=>`<option ${String(g.kind||'')===v?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field"><label>Комментарий / тема урока</label><input id="gComment" value="${esc(g.comment||'')}" placeholder="Например: § 12, упражнения 3–5"></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button>${editing?`<button class="btn danger" onclick="deleteGrade('${g.id}')">Удалить</button>`:''}<button class="btn" onclick="saveGrade('${g.id||''}')">Сохранить</button></div></div></div>`}
+function closeModal(){$('#modalRoot').innerHTML=''}
+
+async function saveGrade(gid){
+ let obj={id:gid||'',studentId:$('#gStudent').value,subjectId:$('#gSubject').value,date:$('#gDate').value,value:$('#gValue').value,kind:$('#gKind').value,comment:$('#gComment').value};
+ if(!obj.studentId||!obj.subjectId||!obj.date)return toast('Заполните обязательные поля');
+ let student=byId(obj.studentId);
+ if(current.role==='teacher'&&(!student||!teacherCanTeach(current.id,student.classId,obj.subjectId)))return toast('У вас нет назначения на этот класс и предмет');
+ try{
+  await api('saveGrade',{grade:obj});
+  closeModal();
+  await syncAndRender('Запись сохранена');
+ }catch(e){toast(e.message)}
+}
+async function deleteGrade(gid){
+ if(!confirm('Удалить оценку?'))return;
+ try{
+  await api('deleteGrade',{id:gid});
+  closeModal();
+  await syncAndRender('Оценка удалена');
+ }catch(e){toast(e.message)}
+}
+
+function diaryPage(){let kids=current.role==='parent'?students().filter(s=>s.parentId===current.id):[current];if(current.role==='parent'&&!kids.length)kids=students();let s=kids.find(k=>k.id===current.diaryKid)||kids[0];if(!s)return head('Дневник','Мой дневник','Оценки, средний балл и домашние задания.')+`<div class="empty card"><b>Профиль ученика пока не привязан</b>Обратитесь к администратору школы.</div>`;let gs=db.grades.filter(g=>g.studentId===s.id).sort((a,b)=>b.date.localeCompare(a.date));let rows=gs.map(g=>`<tr><td>${fmt(g.date)}</td><td>${esc(subjectName(g.subjectId))}</td><td><span class="grade g${esc(g.value)}">${esc(g.value)}</span></td><td>${esc(g.kind||'—')}${g.comment?' · '+esc(g.comment):''}</td></tr>`).join('');return head('Личный кабинет','Дневник ученика',`Успеваемость и учебные результаты: ${esc(s.name)}.`)+(kids.length>1?`<div class="toolbar"><select onchange="current.diaryKid=this.value;renderPage()">${kids.map(k=>`<option value="${k.id}" ${s.id===k.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select></div>`:'')+`<div class="grid stats">${stat('Средний балл',averageFor(s.id).toFixed(2),'по всем предметам','★')}${stat('Оценок',gs.length,'в электронном журнале','▤')}${stat('Домашних заданий',db.tasks.length,'опубликовано','✎')}${stat('Класс',esc(className(s.classId)),'текущий класс','▦')}</div>`+card('Последние оценки',`<div class="table-wrap"><table><thead><tr><th>Дата</th><th>Предмет</th><th>Оценка</th><th>Вид работы / комментарий</th></tr></thead><tbody>${rows||'<tr><td colspan="4"><div class="empty">Оценок пока нет.</div></td></tr>'}</tbody></table></div>`)}
+
+function schedulePage(){let lessons=db.lessons.filter(l=>current.role!=='teacher'||l.teacherId===current.id).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));let rows=lessons.map(l=>`<div class="day-card"><div class="day-time">${esc(l.time||'—')}</div><div><b>${esc(subjectName(l.subjectId))} · ${esc(className(l.classId))}</b><small>${fmt(l.date)} · ${esc(l.room||'Кабинет не указан')} · ${esc(byId(l.teacherId)?.name||'')}</small>${l.topic?`<small>${esc(l.topic)}</small>`:''}</div>${['admin','head','director','teacher'].includes(current.role)?`<button class="btn ghost small" onclick="deleteLesson('${l.id}')">Удалить</button>`:''}</div>`).join('');return head('Организация обучения','Расписание','Уроки, даты, кабинеты и темы.', ['admin','head','director','teacher'].includes(current.role)?'<button class="btn" onclick="lessonModal()">＋ Добавить урок</button>':'')+card('Учебные занятия',rows||'<div class="empty"><b>Расписание пока пустое</b>Добавьте уроки в режиме администратора или учителя.</div>')}
+function lessonModal(){if(!db.classes.length||!db.subjects.length)return toast('Сначала создайте класс и предмет');let pairs=current.role==='teacher'?teacherAssignments(current.id):db.teacherAssignments;if(current.role==='teacher'&&!pairs.length)return toast('Администратор ещё не назначил вам предметы и классы');let first=pairs[0]||{};let cls=current.role==='teacher'?db.classes.filter(c=>pairs.some(a=>a.classId===c.id)):db.classes;let subs=current.role==='teacher'?db.subjects.filter(s=>pairs.some(a=>a.subjectId===s.id)):db.subjects;$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Добавить урок</h3><div class="form-grid"><div class="field"><label>Класс</label><select id="lClass" onchange="updateLessonTeachers()">${cls.map(c=>`<option value="${c.id}" ${c.id===(first.classId||cls[0]?.id)?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select id="lSubject" onchange="updateLessonTeachers()">${subs.map(s=>`<option value="${s.id}" ${s.id===(first.subjectId||subs[0]?.id)?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Дата</label><input type="date" id="lDate" value="${today()}"></div><div class="field"><label>Время</label><input id="lTime" type="time" value="09:00"></div><div class="field"><label>Кабинет</label><select id="lRoom"><option value="">Не указан</option>${db.rooms.map(r=>`<option>${esc(r.name)}</option>`).join('')}</select></div><div class="field"><label>Учитель</label><select id="lTeacher">${users('teacher').filter(t=>current.role==='teacher'?t.id===current.id:assignmentExists(t.id,first.classId||cls[0]?.id,first.subjectId||subs[0]?.id)).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div></div><div class="field"><label>Тема урока</label><input id="lTopic" placeholder="Тема"></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveLesson()">Сохранить</button></div></div></div>`;if(current.role!=='teacher')updateLessonTeachers()}
+function updateLessonTeachers(){let c=$('#lClass')?.value,s=$('#lSubject')?.value;if(!c||!s)return;let ts=users('teacher').filter(t=>assignmentExists(t.id,c,s));if(current.role==='teacher')ts=ts.filter(t=>t.id===current.id);$('#lTeacher').innerHTML=ts.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');if(!ts.length)$('#lTeacher').innerHTML='<option value="">Нет назначенного учителя</option>'}
+
+async function saveLesson(){
+ let l={classId:$('#lClass').value,subjectId:$('#lSubject').value,date:$('#lDate').value,time:$('#lTime').value,room:$('#lRoom').value,teacherId:$('#lTeacher').value,topic:$('#lTopic').value};
+ if(!l.teacherId||!teacherCanTeach(l.teacherId,l.classId,l.subjectId))return toast('Сначала назначьте учителя на этот класс и предмет');
+ let conflict=db.lessons.some(x=>x.date===l.date&&x.time===l.time&&(x.room&&x.room===l.room||x.teacherId&&x.teacherId===l.teacherId));
+ if(conflict&&!confirm('Обнаружено совпадение по кабинету или учителю. Всё равно сохранить?'))return;
+ try{
+  await api('saveLesson',{lesson:l});
+  closeModal();
+  await syncAndRender('Урок добавлен');
+ }catch(e){toast(e.message)}
+}
+async function deleteLesson(x){
+ if(!confirm('Удалить урок?'))return;
+ try{
+  await api('deleteLesson',{id:x});
+  await syncAndRender('Урок удалён');
+ }catch(e){toast(e.message)}
+}
+
+function tasksPage(){let list=db.tasks.filter(t=>current.role!=='teacher'||assignmentExists(current.id,t.classId,t.subjectId)).slice().sort((a,b)=>(a.due||'').localeCompare(b.due||''));return head('Учебный процесс','Домашние задания','Публикация и просмотр заданий по предметам.', ['teacher','admin','head'].includes(current.role)?'<button class="btn" onclick="taskModal()">＋ Создать задание</button>':'')+card('Задания',list.length?list.map(t=>`<div class="list-row"><div class="list-icon">✎</div><div style="flex:1"><b>${esc(t.title)}</b><small>${esc(subjectName(t.subjectId))} · ${esc(className(t.classId))} · срок: ${fmt(t.due)||'не указан'}</small><div style="margin-top:5px">${esc(t.body)}</div></div><span class="pill ${t.due&&t.due<today()?'red':'green'}">${t.due&&t.due<today()?'Срок прошёл':'Опубликовано'}</span></div>`).join(''):'<div class="empty"><b>Заданий пока нет</b>Здесь появятся задания учителей.</div>')}
+function taskModal(){if(!db.subjects.length||!db.classes.length)return toast('Сначала добавьте предметы и классы');let pairs=current.role==='teacher'?teacherAssignments(current.id):null;if(current.role==='teacher'&&!pairs.length)return toast('Администратор ещё не назначил вам предметы и классы');let cls=pairs?db.classes.filter(c=>pairs.some(a=>a.classId===c.id)):db.classes,subs=pairs?db.subjects.filter(s=>pairs.some(a=>a.subjectId===s.id)):db.subjects;$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Новое домашнее задание</h3><div class="field"><label>Название</label><input id="tTitle"></div><div class="form-grid"><div class="field"><label>Предмет</label><select id="tSubject">${subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Класс</label><select id="tClass">${cls.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div></div><div class="field"><label>Описание задания</label><textarea id="tBody" rows="3"></textarea></div><div class="field"><label>Срок выполнения</label><input id="tDue" type="date"></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveTask()">Опубликовать</button></div></div></div>`}
+async function saveTask(){
+ if(!$('#tTitle').value.trim())return toast('Введите название задания');
+ if(current.role==='teacher'&&!assignmentExists(current.id,$('#tClass').value,$('#tSubject').value))return toast('У вас нет назначения на этот класс и предмет');
+ try{
+  await api('saveTask',{task:{title:$('#tTitle').value,subjectId:$('#tSubject').value,classId:$('#tClass').value,body:$('#tBody').value,due:$('#tDue').value,created:today()}});
+  closeModal();
+  await syncAndRender('Задание опубликовано');
+ }catch(e){toast(e.message)}
+}
+
+function attendancePage(){let date=window.attDate||today(), cls=window.attClass||'all',ss=students().filter(s=>cls==='all'||s.classId===cls);let rows=ss.map(s=>{let a=db.attendance.find(x=>x.studentId===s.id&&x.date===date);return `<tr><td>${esc(s.name)}</td><td>${esc(className(s.classId))}</td><td><div class="attendance">${[['present','Был'],['absent','Нет'],['late','Опоздал'],['excused','Уваж.']].map(([v,n])=>`<button class="att ${a?.status===v?'active':''}" onclick="setAttendance('${s.id}','${date}','${v}')">${n}</button>`).join('')}</div></td></tr>`}).join('');return head('Контроль посещаемости','Посещаемость','Отметки о присутствии по каждому ученику.')+card('Учёт посещаемости',`<div class="toolbar"><input type="date" value="${date}" onchange="window.attDate=this.value;renderPage()"><select onchange="window.attClass=this.value;renderPage()"><option value="all">Все классы</option>${db.classes.map(c=>`<option value="${c.id}" ${cls===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><button class="btn secondary small" onclick="exportAttendance()">Экспорт CSV</button></div><div class="table-wrap"><table><thead><tr><th>Ученик</th><th>Класс</th><th>Статус</th></tr></thead><tbody>${rows||'<tr><td colspan="3"><div class="empty">Нет учеников.</div></td></tr>'}</tbody></table></div>`)}
+async function setAttendance(s,d,status){
+ try{
+  await api('setAttendance',{studentId:s,date:d,status});
+  await syncAndRender();
+ }catch(e){toast(e.message)}
+}
+
+function newsPage(){let items=db.news.slice().sort((a,b)=>b.created.localeCompare(a.created));return head('Коммуникации','Объявления школы','Новости, важные сообщения и организационная информация.',['admin','head','director','teacher'].includes(current.role)?'<button class="btn" onclick="newsModal()">＋ Новое объявление</button>':'')+card('Лента объявлений',items.length?items.map(n=>`<div class="list-row"><div class="list-icon">◉</div><div style="flex:1"><b>${esc(n.title)}</b><small>${fmt(n.created)} · ${esc(roles[n.authorRole]||'Школа')}</small><div style="margin-top:6px">${esc(n.body)}</div></div></div>`).join(''):'<div class="empty"><b>Объявлений пока нет</b>Школьные новости появятся в этой ленте.</div>')}
+function newsModal(){$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Новое объявление</h3><div class="field"><label>Заголовок</label><input id="nTitle"></div><div class="field"><label>Текст</label><textarea id="nBody" rows="4"></textarea></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveNews()">Опубликовать</button></div></div></div>`}
+async function saveNews(){
+ if(!$('#nTitle').value.trim()||!$('#nBody').value.trim())return toast('Заполните заголовок и текст');
+ try{
+  await api('saveNews',{title:$('#nTitle').value,body:$('#nBody').value,created:today()});
+  closeModal();
+  await syncAndRender('Объявление опубликовано');
+ }catch(e){toast(e.message)}
+}
+
+function usersPage(){let rows=db.users.map(u=>`<tr><td><div class="student-cell"><span class="mini-avatar">${initials(u.name)}</span><b>${esc(u.name)}</b></div></td><td>${esc(roles[u.role])}</td><td>${esc(u.login)}</td><td>${esc(className(u.classId))}</td><td><button class="btn ghost small" onclick="deleteUser('${u.id}')">Удалить</button></td></tr>`).join('');return head('Администрирование','Пользователи','Создание и управление учётными записями всех ролей.','<button class="btn" onclick="userModal()">＋ Добавить пользователя</button>')+card('Учётные записи',`<div class="table-wrap"><table><thead><tr><th>ФИО</th><th>Роль</th><th>Логин</th><th>Класс</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5"><div class="empty">Пользователей пока нет.</div></td></tr>'}</tbody></table></div>`)}
+function userModal(){let rolesOptions=Object.entries(roles).map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Новый пользователь</h3><div class="field"><label>ФИО</label><input id="uName"></div><div class="form-grid"><div class="field"><label>Роль</label><select id="uRole" onchange="$('#uClassWrap').classList.toggle('hidden',!['student','parent'].includes(this.value))">${rolesOptions}</select></div><div class="field"><label>Логин</label><input id="uLogin"></div><div class="field"><label>Пароль</label><input id="uPass" type="password"></div><div class="field" id="uClassWrap"><label>Класс (для ученика)</label><select id="uClass"><option value="">Не выбран</option>${db.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div></div><div class="field"><label>Родитель (необязательно, для ученика)</label><select id="uParent"><option value="">Не привязан</option>${users('parent').map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveUser()">Создать аккаунт</button></div></div></div>`}
+async function saveUser(){
+ let name=$('#uName').value.trim(),login=$('#uLogin').value.trim(),pass=$('#uPass').value,role=$('#uRole').value;
+ if(!name||!login||!pass)return toast('Заполните ФИО, логин и пароль');
+ try{
+  await api('saveUser',{user:{name,login,pass,role,classId:$('#uClass').value,parentId:$('#uParent').value}});
+  closeModal();
+  await syncAndRender('Пользователь создан');
+ }catch(e){toast(e.message)}
+}
+async function deleteUser(uid){
+ if(byId(uid)?.role==='admin'&&users('admin').length===1)return toast('Нельзя удалить последнего администратора');
+ if(!confirm('Удалить пользователя и его связанные оценки/отметки?'))return;
+ try{
+  await api('deleteUser',{id:uid});
+  await syncAndRender('Пользователь удалён');
+ }catch(e){toast(e.message)}
+}
+
+function classesPage(){let rows=db.classes.map(c=>{let t=byId(c.teacherId);let teacher=t?.name||c.teacher||'—';return `<tr><td><b>${esc(c.name)}</b></td><td>${students().filter(s=>s.classId===c.id).length}</td><td>${esc(teacher)}</td><td><div class="actions"><button class="btn secondary small" onclick="classTeacherModal('${c.id}')">${c.teacherId||c.teacher?'Изменить':'Назначить'}</button>${c.teacherId||c.teacher?`<button class="btn ghost small" onclick="clearClassTeacher('${c.id}')">Снять</button>`:''}<button class="btn ghost small" onclick="deleteClass('${c.id}')">Удалить</button></div></td></tr>`}).join('');return head('Структура школы','Классы','Список классов и классных руководителей.','<button class="btn" onclick="simpleModal(\'class\')">＋ Добавить класс</button>')+card('Учебные классы',`<div class="table-wrap"><table><thead><tr><th>Класс</th><th>Учеников</th><th>Классный руководитель</th><th>Действия</th></tr></thead><tbody>${rows||'<tr><td colspan="4"><div class="empty">Классы не созданы.</div></td></tr>'}</tbody></table></div>`)}
+function classTeacherModal(cid){let c=db.classes.find(x=>x.id===cid);if(!c)return;let ts=users('teacher');if(!ts.length)return toast('Сначала создайте пользователя с ролью «Учитель»');$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Классный руководитель · ${esc(c.name)}</h3><div class="field"><label>Выберите учителя</label><select id="classTeacherSelect"><option value="">Не назначен</option>${ts.map(t=>`<option value="${t.id}" ${c.teacherId===t.id?'selected':''}>${esc(t.name)} · ${esc(t.login)}</option>`).join('')}</select></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveClassTeacher('${cid}')">Сохранить</button></div></div></div>`}
+async function saveClassTeacher(cid){
+ let tid=$('#classTeacherSelect').value;
+ try{
+  await api('saveClassTeacher',{classId:cid,teacherId:tid});
+  closeModal();
+  await syncAndRender(tid?'Классный руководитель назначен':'Назначение снято');
+ }catch(e){toast(e.message)}
+}
+async function clearClassTeacher(cid){
+ let c=db.classes.find(x=>x.id===cid);if(!c)return;
+ if(!confirm('Снять классного руководителя с класса '+c.name+'?'))return;
+ try{
+  await api('saveClassTeacher',{classId:cid,teacherId:''});
+  await syncAndRender('Классный руководитель снят');
+ }catch(e){toast(e.message)}
+}
+
+function assignmentsPage(){let rows=(db.teacherAssignments||[]).map(a=>`<tr><td>${esc(byId(a.teacherId)?.name||'Учитель удалён')}</td><td>${esc(className(a.classId))}</td><td>${esc(subjectName(a.subjectId))}</td><td><button class="btn ghost small" onclick="removeAssignment('${a.id}')">Удалить</button></td></tr>`).join('');return head('Учебная нагрузка','Назначение предметов','Связка «учитель + класс + предмет». Учитель видит только назначенные ему классы и дисциплины.','<button class="btn" onclick="assignmentModal()">＋ Назначить предмет</button>')+card('Текущие назначения',`<div class="table-wrap"><table><thead><tr><th>Учитель</th><th>Класс</th><th>Предмет</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="4"><div class="empty">Назначений пока нет. Создайте первое назначение.</div></td></tr>'}</tbody></table></div>`)+`<div class="notice">Один учитель может вести один предмет в нескольких классах, но это должны быть отдельные назначения. Назначение классного руководителя само по себе не даёт право вести все предметы класса.</div>`}
+function assignmentModal(){let ts=users('teacher');if(!ts.length||!db.classes.length||!db.subjects.length)return toast('Сначала создайте учителей, классы и предметы');$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Назначить учителя на предмет</h3><div class="field"><label>Учитель-предметник</label><select id="aTeacher">${ts.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div><div class="field"><label>Класс</label><select id="aClass">${db.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select id="aSubject">${db.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveAssignment()">Сохранить назначение</button></div></div></div>`}
+async function saveAssignment(){
+ try{
+  await api('saveAssignment',{teacherId:$('#aTeacher').value,classId:$('#aClass').value,subjectId:$('#aSubject').value});
+  closeModal();
+  await syncAndRender('Предмет назначен учителю');
+ }catch(e){toast(e.message)}
+}
+async function removeAssignment(aid){
+ if(!confirm('Удалить назначение?'))return;
+ try{
+  await api('deleteAssignment',{id:aid});
+  await syncAndRender('Назначение удалено');
+ }catch(e){toast(e.message)}
+}
+
+function subjectsPage(){let rows=db.subjects.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.short||'—')}</td><td><button class="btn ghost small" onclick="deleteSimple('subjects','${s.id}')">Удалить</button></td></tr>`).join('');return head('Структура школы','Предметы','Справочник учебных дисциплин.','<button class="btn" onclick="simpleModal(\'subject\')">＋ Добавить предмет</button>')+card('Учебные предметы',`<div class="table-wrap"><table><thead><tr><th>Название</th><th>Кратко</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="3"><div class="empty">Предметы не добавлены.</div></td></tr>'}</tbody></table></div>`)}
+function roomsPage(){let rows=db.rooms.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.kind||'—')}</td><td><button class="btn ghost small" onclick="deleteSimple('rooms','${s.id}')">Удалить</button></td></tr>`).join('');return head('Инфраструктура','Кабинеты','Справочник школьных помещений.','<button class="btn" onclick="simpleModal(\'room\')">＋ Добавить кабинет</button>')+card('Кабинеты',`<div class="table-wrap"><table><thead><tr><th>Номер / название</th><th>Тип</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="3"><div class="empty">Кабинеты не добавлены.</div></td></tr>'}</tbody></table></div>`)}
+function simpleModal(type){let title={class:'Новый класс',subject:'Новый предмет',room:'Новый кабинет'}[type];$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${title}</h3><div class="field"><label>${type==='class'?'Название класса':type==='subject'?'Название предмета':'Номер / название кабинета'}</label><input id="sName" placeholder="${type==='class'?'Например, 7А':''}"></div>${type==='subject'?'<div class="field"><label>Краткое название</label><input id="sShort"></div>':''}${type==='room'?'<div class="field"><label>Тип помещения</label><input id="sKind" placeholder="Учебный кабинет"></div>':''}<div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveSimple('${type}')">Сохранить</button></div></div></div>`}
+async function saveSimple(t){
+ let n=$('#sName').value.trim();if(!n)return toast('Введите название');
+ let kind={class:'classes',subject:'subjects',room:'rooms'}[t];
+ try{
+  await api('saveSimple',{kind,name:n,short:$('#sShort')?.value||'',roomKind:$('#sKind')?.value||''});
+  closeModal();
+  await syncAndRender('Запись добавлена');
+ }catch(e){toast(e.message)}
+}
+function deleteClass(cid){if(students().some(s=>s.classId===cid))return toast('Сначала переведите учеников из этого класса');deleteSimple('classes',cid)}
+async function deleteSimple(k,x){
+ if(!confirm('Удалить запись?'))return;
+ try{
+  await api('deleteSimple',{kind:k,id:x});
+  await syncAndRender('Запись удалена');
+ }catch(e){toast(e.message)}
+}
+
+function reportsPage(){let total=students().length,withGrades=students().filter(s=>db.grades.some(g=>g.studentId===s.id)).length;return head('Контроль и аналитика','Отчёты и экспорт','Сводные показатели и выгрузка данных школы.')+`<div class="grid stats">${stat('Учащиеся',total,'в системе','♙')}${stat('С оценками',withGrades,'имеют записи в журнале','▤')}${stat('Посещаемость',db.attendance.length,'отметок внесено','✓')}${stat('Задания',db.tasks.length,'опубликовано','✎')}</div>`+card('Экспорт данных',`<div class="list"><div class="list-row"><div class="list-icon">▤</div><div style="flex:1"><b>Электронный журнал</b><small>Оценки, даты, предметы и ученики в CSV.</small></div><button class="btn secondary small" onclick="exportGrades()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">✓</div><div style="flex:1"><b>Посещаемость</b><small>Список отметок о присутствии.</small></div><button class="btn secondary small" onclick="exportAttendance()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">♙</div><div style="flex:1"><b>Пользователи</b><small>Список учётных записей без паролей.</small></div><button class="btn secondary small" onclick="exportUsers()">Скачать CSV</button></div><div class="list-row"><div class="list-icon">⚙</div><div style="flex:1"><b>Резервная копия</b><small>Полная выгрузка базы в JSON.</small></div><button class="btn secondary small" onclick="backup()">Скачать JSON</button></div></div>`)+`<div class="notice">Данные хранятся централизованно в Google Таблице. Регулярно скачивайте резервную копию в JSON.</div>`}
+
+let importPreview=null;
+function dataPage(){return head('Управление данными','Импорт и данные','Загружайте списки, оценки и расписание из CSV или восстанавливайте полную базу из JSON.')+
+card('Импорт файла',`<div class="notice">Сначала выберите тип данных и файл. Для CSV поддерживается добавление к текущим данным; режим полной замены доступен для JSON-резервной копии.</div>
+<div class="form-grid"><div class="field"><label>Что загружаем</label><select id="importType" onchange="$('#importModeWrap').classList.toggle('hidden',this.value!=='json')"><option value="json">Полная резервная копия (JSON)</option><option value="students">Ученики (CSV)</option><option value="classes">Классы (CSV)</option><option value="subjects">Предметы (CSV)</option><option value="grades">Оценки (CSV)</option><option value="lessons">Расписание уроков (CSV)</option><option value="attendance">Посещаемость (CSV)</option><option value="tasks">Домашние задания (CSV)</option></select></div><div class="field" id="importModeWrap"><label>Режим загрузки (для JSON)</label><select id="importMode"><option value="merge">Объединить с текущими данными</option><option value="replace">Заменить всю базу (кроме вас)</option></select></div></div>
+<div class="field"><label>Файл CSV или JSON</label><input id="importFile" type="file" accept=".csv,.json,application/json,text/csv"></div><div class="form-actions"><button class="btn" onclick="readImportFile()">Проверить и показать данные</button><button class="btn ghost" onclick="downloadTemplate()">Скачать шаблон CSV</button></div><div id="importPreview" style="margin-top:16px"></div>`)+
+card('Форматы и подсказки',`<div class="list"><div class="list-row"><div class="list-icon">♙</div><div><b>Ученики</b><small>Колонки: ФИО;Класс;Логин. Класс должен существовать. Пароль по умолчанию: change-me.</small></div></div><div class="list-row"><div class="list-icon">▤</div><div><b>Оценки</b><small>Колонки: Ученик;Предмет;Дата;Оценка;Вид работы;Комментарий. Ученик и предмет должны быть созданы заранее.</small></div></div><div class="list-row"><div class="list-icon">▦</div><div><b>Расписание</b><small>Колонки: Класс;Предмет;Дата;Время;Кабинет;Учитель. Класс и предмет должны существовать заранее.</small></div></div><div class="list-row"><div class="list-icon">⚙</div><div><b>JSON</b><small>Восстанавливает структуру базы из файла резервной копии, созданной этой платформой.</small></div></div></div>`)}
+
+function parseCSV(text){let first=text.replace(/^\uFEFF/,'').split(/\r?\n/,1)[0]||'',sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=!q;else if(c===sep&&!q){row.push(cell.trim());cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(x=>x!==''))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell.trim());if(row.some(x=>x!==''))rows.push(row);if(rows.length<2)throw Error('В CSV нет строк с данными');let headers=rows.shift().map(h=>h.trim().toLowerCase());return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||''])))}
+function field(o,...names){for(let n of names){let k=Object.keys(o).find(x=>x.toLowerCase()===n.toLowerCase());if(k)return o[k]}return ''}
+
+async function readImportFile(){let f=$('#importFile').files[0],type=$('#importType').value;if(!f)return toast('Сначала выберите файл');try{let raw=await f.text();if(type==='json'){let obj=JSON.parse(raw);let required=['users','classes','subjects','rooms','grades','lessons','tasks','attendance','news'];if(!obj||!required.every(k=>Array.isArray(obj[k]))||!(obj.teacherAssignments===undefined||Array.isArray(obj.teacherAssignments)))throw Error('Файл не похож на резервную копию Школы Онлайн');importPreview={type,raw:obj};$('#importPreview').innerHTML=`<div class="notice"><b>JSON-файл распознан.</b> Пользователей: ${obj.users.length}; классов: ${obj.classes.length}; оценок: ${obj.grades.length}; уроков: ${obj.lessons.length}.</div><button class="btn" onclick="applyImport()">Импортировать базу</button>`;return}
+let rows=parseCSV(raw);importPreview={type,rows};let sample=rows.slice(0,6),keys=Object.keys(rows[0]||{});let html=`<div class="notice"><b>Найдено строк: ${rows.length}.</b> Ниже показан предварительный просмотр первых ${sample.length} строк.</div><div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${sample.map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="form-actions"><button class="btn" onclick="applyImport()">Подтвердить импорт (${rows.length})</button></div>`;$('#importPreview').innerHTML=html;
+}catch(e){importPreview=null;$('#importPreview').innerHTML=`<div class="notice" style="background:#fff0f0;color:#a33">Ошибка: ${esc(e.message)}</div>`}}
+
+async function applyImport(){
+ if(!importPreview)return;
+ let mode=$('#importMode')?.value||'merge',type=importPreview.type;
+ if(type==='json'){
+  if(mode==='replace'&&!confirm('Заменить ВСЮ текущую базу в Google Таблице данными из файла?'))return;
+  try{
+   await api('importJson',{data:importPreview.raw,mode});
+   importPreview=null;
+   await syncAndRender('Резервная копия импортирована');
+  }catch(e){toast(e.message)}
+  return;
+ }
+ let rows=importPreview.rows,items=[],errors=[];
+ const getClass=n=>db.classes.find(x=>x.name.toLowerCase()===String(n).toLowerCase());
+ const getSubject=n=>db.subjects.find(x=>x.name.toLowerCase()===String(n).toLowerCase());
+ const getStudent=n=>students().find(x=>x.name.toLowerCase()===String(n).toLowerCase());
+ const getTeacher=n=>users('teacher').find(x=>x.name.toLowerCase()===String(n).toLowerCase());
+ let target={students:'users',classes:'classes',subjects:'subjects',grades:'grades',lessons:'lessons',attendance:'attendance',tasks:'tasks'}[type];
+
+ rows.forEach((r,i)=>{try{let o=null;
+  if(type==='classes'){let name=field(r,'Класс','Название','name');if(!name)throw Error('нет названия');o={id:id(),name,teacherId:'',teacher:field(r,'Руководитель','Классный руководитель')}}
+  if(type==='subjects'){let name=field(r,'Предмет','Название','name');if(!name)throw Error('нет названия');o={id:id(),name,short:field(r,'Кратко','Сокращение')}}
+  if(type==='students'){let name=field(r,'ФИО','Ученик','Имя','name'),cl=field(r,'Класс','class');if(!name)throw Error('нет ФИО');let login=field(r,'Логин','login')||('student_'+id());if(db.users.some(u=>u.login===login))throw Error('логин уже существует');let c=cl?getClass(cl):null;if(cl&&!c)throw Error('класс не найден: '+cl);o={id:id(),name,login,pass:'change-me',role:'student',classId:c?.id||'',parentId:''}}
+  if(type==='grades'){let st=getStudent(field(r,'Ученик','ФИО')),su=getSubject(field(r,'Предмет')),date=field(r,'Дата','date'),v=field(r,'Оценка','Балл','value');if(!st||!su)throw Error('ученик или предмет не найден');if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('дата должна быть ГГГГ-ММ-ДД');if(!['2','3','4','5','з','н','зч','н/а'].includes(String(v).toLowerCase()))throw Error('неверная оценка');o={id:id(),studentId:st.id,subjectId:su.id,date,value:v,kind:field(r,'Вид работы','Тип'),comment:field(r,'Комментарий')}}
+  if(type==='lessons'){let cl=getClass(field(r,'Класс')),su=getSubject(field(r,'Предмет')),date=field(r,'Дата'),time=field(r,'Время'),tName=field(r,'Учитель');if(!cl||!su)throw Error('класс или предмет не найден');if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('неверная дата');let t=tName?getTeacher(tName):null;o={id:id(),classId:cl.id,subjectId:su.id,date,time,room:field(r,'Кабинет'),teacherId:t?.id||'',topic:''}}
+  if(type==='attendance'){let st=getStudent(field(r,'Ученик','ФИО')),date=field(r,'Дата'),status=field(r,'Статус');if(!st||!date||!status)throw Error('нужны ученик, дата и статус');o={id:id(),studentId:st.id,date,status}}
+  if(type==='tasks'){let su=getSubject(field(r,'Предмет')),cl=field(r,'Класс')?getClass(field(r,'Класс')):null;let title=field(r,'Название','Задание','title');if(!su||!title)throw Error('нужны предмет и название');o={id:id(),subjectId:su.id,classId:cl?.id||'',title,body:field(r,'Описание','Текст'),due:field(r,'Срок','Дата сдачи'),created:today()}}
+  if(o)items.push(o);
+ }catch(e){errors.push('Строка '+(i+2)+': '+e.message)}});
+
+ try{
+  if(items.length) await api('importJson',{data:{[target]:items},mode:'merge'});
+  await loadBootstrap();
+  let msg=`Импортировано: ${items.length}. Ошибок: ${errors.length}.`;
+  $('#importPreview').innerHTML=`<div class="notice"><b>${esc(msg)}</b>${errors.length?'<br>'+errors.slice(0,12).map(esc).join('<br>'):''}</div><button class="btn" onclick="go('data')">Готово</button>`;
+  toast(msg);
+ }catch(e){toast(e.message)}
+}
+
+function downloadTemplate(){let type=$('#importType').value,templates={students:[['ФИО','Класс','Логин'],['Иванов Иван','7А','ivanov_i']],classes:[['Класс','Руководитель'],['7А','Иванова А.А.']],subjects:[['Предмет','Кратко'],['Математика','Мат']],grades:[['Ученик','Предмет','Дата','Оценка','Вид работы','Комментарий'],['Иванов Иван','Математика','2026-09-01','5','Ответ у доски','']],lessons:[['Класс','Предмет','Дата','Время','Кабинет','Учитель'],['7А','Математика','2026-09-01','09:00','12','Иванова А.А.']],attendance:[['Ученик','Дата','Статус'],['Иванов Иван','2026-09-01','present']],tasks:[['Предмет','Класс','Название','Описание','Срок'],['Математика','7А','Упражнение 5','Решить задачи','2026-09-02']]};if(type==='json')return toast('Для JSON используйте файл резервной копии');csv('shkola-template-'+type+'.csv',templates[type]||[])}
+function csv(name,rows){let data=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportGrades(){csv('journal.csv',[['Ученик','Класс','Предмет','Дата','Оценка','Вид работы','Комментарий'],...db.grades.map(g=>[byId(g.studentId)?.name,className(byId(g.studentId)?.classId),subjectName(g.subjectId),g.date,g.value,g.kind||'',g.comment])])}
+function exportAttendance(){csv('attendance.csv',[['Ученик','Дата','Статус'],...db.attendance.map(a=>[byId(a.studentId)?.name,a.date,a.status])])}
+function exportUsers(){csv('users.csv',[['ФИО','Роль','Логин','Класс'],...db.users.map(u=>[u.name,roles[u.role],u.login,className(u.classId)])])}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='shkola-online-backup.json';a.click();URL.revokeObjectURL(u)}
+
+$('#loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ let login=$('#loginName').value.trim(),pass=$('#loginPass').value;
+ let btn=$('#loginBtn');
+ btn.disabled=true;
+ try{
+  const res=await api('login',{login,pass});
+  token=res.token;
+  sessionStorage.setItem('shkola_token',token);
+  await loadBootstrap();
+  enterApp();
+ }catch(err){
+  toast(err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+(async function init(){
+ if(token){
+  try{
+   await loadBootstrap();
+   enterApp();
+   return;
+  }catch(e){
+   token='';
+   sessionStorage.removeItem('shkola_token');
+  }
+ }
+ checkServerStatus();
+})();
+</script></body></html>
