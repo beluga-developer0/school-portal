@@ -1,5 +1,12 @@
 {
+  "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
+  "description": "Default capabilities for Shkola Online",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "remote": {
+    "urls": ["https://mint-steel-u0pe7.ship.place*"]
+  },
+  "permissions": [
+    "core:default"
+  ]
 }
