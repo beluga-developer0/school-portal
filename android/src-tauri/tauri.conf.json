@@ -1,7 +1,21 @@
 {
+  "$schema": "https://tauri.app",
   "productName": "Школа Онлайн",
   "version": "0.1.0",
   "identifier": "com.shkola.online",
-  "build": { "frontendDist": "../dist" },
-  "app": { "security": { "csp": null } }
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Школа Онлайн",
+        "url": "https://ship.place"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
 }
