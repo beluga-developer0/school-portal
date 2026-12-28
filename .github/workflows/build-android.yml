@@ -30,7 +30,9 @@ jobs:
         working-directory: android
         run: |
           npm init -y
+          npm pkg set scripts.tauri="tauri"
           npm install @tauri-apps/cli@latest
+          cp package.json ../package.json
           npx tauri icon icon.png
           npx tauri android init --ci
           npx tauri android build --apk --debug --target aarch64
