@@ -24,7 +24,7 @@ jobs:
       - name: Prepare frontend and icon
         run: |
           mkdir -p android/dist
-          rsync -av --exclude='android' --exclude='.git' --exclude='.github' ./ android/dist/
+          echo '<!doctype html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">Загрузка Школы Онлайн...</body></html>' > android/dist/index.html
           python3 -c "import zlib,struct;w=h=512;raw=b''.join(b'\x00'+b'\x25\x63\xeb\xff'*w for _ in range(h));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));open('android/icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))"
       - name: Build APK
         working-directory: android
