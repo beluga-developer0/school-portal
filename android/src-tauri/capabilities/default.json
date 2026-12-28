@@ -4,7 +4,13 @@
   "description": "Default capabilities for Shkola Online",
   "windows": ["main"],
   "remote": {
-    "urls": ["https://mint-steel-u0pe7.ship.place*"]
+    "urls": [
+      "https://*.ship.place/*",
+      "https://ship.place*",
+      "https://google.com*",
+      "https://*about:sanitized*",
+      "https://google.com*"
+    ]
   },
   "permissions": [
     "core:default"
