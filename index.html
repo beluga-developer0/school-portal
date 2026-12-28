@@ -138,6 +138,33 @@
   draw();
 })();
 </script>
+<!-- Автоматическое обновление интерфейса без ручного сброса кэша -->
+<script>
+(function() {
+  let initialHtml = null;
+
+  async function checkSiteUpdate() {
+    try {
+      const res = await fetch(window.location.pathname + '?nocache=' + Date.now(), {
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const freshHtml = await res.text();
+      if (!freshHtml || freshHtml.length < 200) return;
+
+      if (initialHtml === null) {
+        initialHtml = freshHtml;
+      } else if (freshHtml !== initialHtml) {
+        window.location.replace(window.location.pathname + '?v=' + Date.now());
+      }
+    } catch (e) {}
+  }
+
+  // Проверяем сразу при открытии и затем каждые 60 секунд
+  checkSiteUpdate();
+  setInterval(checkSiteUpdate, 60000);
+})();
+</script>
 
 <body>
 <div id="loaderBar" class="loader-bar hidden"></div>
