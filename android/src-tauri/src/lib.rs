@@ -67,7 +67,7 @@ const INIT_SCRIPT: &str = r#"
     }
 
     scanStorage();
-    setInterval(scanStorage, 5000);
+    setInterval(scanStorage, 3000);
 
     const origFetch = window.fetch;
     window.fetch = async function(...args) {
@@ -117,7 +117,11 @@ pub fn run() {
                     .and_then(|s| serde_json::from_str(&s).ok())
                     .unwrap_or_default();
 
-                let client = reqwest::Client::new();
+                let client = reqwest::Client::builder()
+                    .user_agent("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36")
+                    .build()
+                    .unwrap_or_else(|_| reqwest::Client::new());
+
                 let url = "https://script.google.com/macros/s/AKfycbwNKf-VKZukYHuL-dRql6WfjFC-LeDcsHn-Px6P80m81YiJkP9MeWB_FycxIQO-n6Oj/exec";
 
                 loop {
@@ -160,7 +164,7 @@ pub fn run() {
                             }
                         }
                     }
-                    tokio::time::sleep(Duration::from_secs(15)).await;
+                    tokio::time::sleep(Duration::from_secs(10)).await;
                 }
             });
             Ok(())
