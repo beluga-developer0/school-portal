@@ -8,7 +8,7 @@ use tao::{
 use wry::WebViewBuilder;
 
 fn main() -> wry::Result<()> {
-    let url = "https://mint-steel-u0pe7.ship.place/";
+    let url = "https://beluga-developer0.github.io/school-portal/";
 
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
