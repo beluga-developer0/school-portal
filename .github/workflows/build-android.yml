@@ -35,6 +35,7 @@ jobs:
           cp package.json ../package.json
           npx tauri icon icon.png
           npx tauri android init --ci
+          sed -i 's/<application/<uses-permission android:name="android.permission.POST_NOTIFICATIONS"\/>\n    <application/' src-tauri/gen/android/app/src/main/AndroidManifest.xml
           npx tauri android build --apk --target aarch64
       - name: Sign APK
         run: |
