@@ -59,6 +59,13 @@
  </form>
  <div id="firstAdmin" class="demo-note hidden">Первый запуск: в таблице пока нет пользователей. Введите желаемый логин и пароль — система автоматически создаст первого администратора.</div>
  <div class="demo-note">Все данные хранятся на сервере школы в Google Таблице. Логин и пароль вы можете получить у администратора.</div>
+ <div class="demo-note" style="margin-top:10px">
+   <b style="display:block;color:#172b4d;margin-bottom:8px">📱💻 Скачать официальное приложение:</b>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <a href="ВСТАВЬССЫЛКУ" target="_blank" class="btn secondary small" style="text-decoration:none;flex:1;text-align:center">💻 Для Windows (.exe)</a>
+     <a href="ВСТАВЬССЫЛКУ" target="_blank" class="btn secondary small" style="text-decoration:none;flex:1;text-align:center">📱 Для Android (.apk)</a>
+   </div>
+ </div>
  </div></section>
 </div>
 <div id="app" class="app hidden">
@@ -200,7 +207,7 @@ function logout(){
 
 function renderNav(){
  let items=navByRole[current.role]||[];
- $('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${p==='newyear'?'ny-nav':''} ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom">Учебный год: ${esc(db.activeYear)}<br>Хранилище: Google Таблица</div>`;
+ $('#sidebar').innerHTML='<div class="side-label">Рабочее пространство</div>'+items.map(([p,n,i])=>`<button class="nav ${p==='newyear'?'ny-nav':''} ${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${n}</button>`).join('')+`<div class="side-bottom"><div style="font-weight:700;color:#53647c;margin-bottom:6px">Скачать приложение:</div><div style="display:grid;gap:5px;margin-bottom:10px"><a href="ВСТАВЬССЫЛКУ" target="_blank" class="btn secondary small" style="text-decoration:none;text-align:center">💻 Windows (.exe)</a><a href="ВСТАВЬССЫЛКУ" target="_blank" class="btn secondary small" style="text-decoration:none;text-align:center">📱 Android (.apk)</a></div>Учебный год: ${esc(db.activeYear)}<br>Хранилище: Google Таблица</div>`;
 }
 function go(p){page=p;renderNav();renderPage()}
 function head(kicker,title,desc,actions=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div><div class="head-actions">${actions}</div></div>`}
